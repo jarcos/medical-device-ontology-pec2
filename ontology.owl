@@ -1,0 +1,3671 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://example.org/meddevice#"
+     xml:base="http://example.org/meddevice"
+     xmlns:dc="http://purl.org/dc/elements/1.1/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:swrl="http://www.w3.org/2003/11/swrl#"
+     xmlns:swrlb="http://www.w3.org/2003/11/swrlb#"
+     xmlns:meddevice="http://example.org/meddevice#">
+    <owl:Ontology rdf:about="http://example.org/meddevice#">
+        <dc:title xml:lang="en">European High-Risk Medical Device Safety Ontology</dc:title>
+        <rdfs:comment xml:lang="en">Ontology for MDR/IVDR devices, risks, incidents and FSCAs.</rdfs:comment>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://purl.org/dc/elements/1.1/title -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/elements/1.1/title"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#date -->
+
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#date"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://example.org/meddevice#associatedWithRisk -->
+
+
+    <owl:ObjectProperty rdf:about="http://example.org/meddevice#associatedWithRisk">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#Incident"/>
+        <rdfs:range rdf:resource="http://example.org/meddevice#Risk"/>
+        <rdfs:comment xml:lang="en">Object property associatedWithRisk</rdfs:comment>
+        <rdfs:label xml:lang="en">associatedWithRisk</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/meddevice#authorizedBy -->
+
+
+    <owl:ObjectProperty rdf:about="http://example.org/meddevice#authorizedBy">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#Manufacturer"/>
+        <rdfs:range rdf:resource="http://example.org/meddevice#CompetentAuthority"/>
+        <rdfs:comment xml:lang="en">Object property authorizedBy</rdfs:comment>
+        <rdfs:label xml:lang="en">authorizedBy</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/meddevice#correctiveActionFor -->
+
+
+    <owl:ObjectProperty rdf:about="http://example.org/meddevice#correctiveActionFor">
+        <owl:inverseOf rdf:resource="http://example.org/meddevice#hasCorrectiveAction"/>
+        <rdfs:domain rdf:resource="http://example.org/meddevice#FieldSafetyCorrectiveAction"/>
+        <rdfs:range rdf:resource="http://example.org/meddevice#Incident"/>
+        <rdfs:comment xml:lang="en">Object property correctiveActionFor</rdfs:comment>
+        <rdfs:label xml:lang="en">correctiveActionFor</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/meddevice#hasCorrectiveAction -->
+
+
+    <owl:ObjectProperty rdf:about="http://example.org/meddevice#hasCorrectiveAction">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#Incident"/>
+        <rdfs:range rdf:resource="http://example.org/meddevice#FieldSafetyCorrectiveAction"/>
+        <rdfs:comment xml:lang="en">Object property hasCorrectiveAction</rdfs:comment>
+        <rdfs:label xml:lang="en">hasCorrectiveAction</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/meddevice#hasManufacturer -->
+
+
+    <owl:ObjectProperty rdf:about="http://example.org/meddevice#hasManufacturer">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#MedicalDevice"/>
+        <rdfs:range rdf:resource="http://example.org/meddevice#Manufacturer"/>
+        <rdfs:comment xml:lang="en">Object property hasManufacturer</rdfs:comment>
+        <rdfs:label xml:lang="en">hasManufacturer</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/meddevice#hasProbability -->
+
+
+    <owl:ObjectProperty rdf:about="http://example.org/meddevice#hasProbability">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#Risk"/>
+        <rdfs:range rdf:resource="http://example.org/meddevice#ProbabilityLevel"/>
+        <rdfs:comment xml:lang="en">Object property hasProbability</rdfs:comment>
+        <rdfs:label xml:lang="en">hasProbability</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/meddevice#hasRiskClass -->
+
+
+    <owl:ObjectProperty rdf:about="http://example.org/meddevice#hasRiskClass">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#MedicalDevice"/>
+        <rdfs:range rdf:resource="http://example.org/meddevice#RiskClass"/>
+        <rdfs:comment xml:lang="en">Object property hasRiskClass</rdfs:comment>
+        <rdfs:label xml:lang="en">hasRiskClass</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/meddevice#hasSeverity -->
+
+
+    <owl:ObjectProperty rdf:about="http://example.org/meddevice#hasSeverity">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#Risk"/>
+        <rdfs:range rdf:resource="http://example.org/meddevice#SeverityLevel"/>
+        <rdfs:comment xml:lang="en">Object property hasSeverity</rdfs:comment>
+        <rdfs:label xml:lang="en">hasSeverity</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/meddevice#locatedInCountry -->
+
+
+    <owl:ObjectProperty rdf:about="http://example.org/meddevice#locatedInCountry">
+        <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+        <rdfs:range rdf:resource="http://example.org/meddevice#Country"/>
+        <rdfs:comment xml:lang="en">Object property locatedInCountry</rdfs:comment>
+        <rdfs:label xml:lang="en">locatedInCountry</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/meddevice#regulatedBy -->
+
+
+    <owl:ObjectProperty rdf:about="http://example.org/meddevice#regulatedBy">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#MedicalDevice"/>
+        <rdfs:range rdf:resource="http://example.org/meddevice#RegulatoryFramework"/>
+        <rdfs:comment xml:lang="en">Object property regulatedBy</rdfs:comment>
+        <rdfs:label xml:lang="en">regulatedBy</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/meddevice#reportedBy -->
+
+
+    <owl:ObjectProperty rdf:about="http://example.org/meddevice#reportedBy">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#Incident"/>
+        <rdfs:range rdf:resource="http://example.org/meddevice#Manufacturer"/>
+        <rdfs:comment xml:lang="en">Object property reportedBy</rdfs:comment>
+        <rdfs:label xml:lang="en">reportedBy</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/meddevice#reportedForDevice -->
+
+
+    <owl:ObjectProperty rdf:about="http://example.org/meddevice#reportedForDevice">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#Incident"/>
+        <rdfs:range rdf:resource="http://example.org/meddevice#MedicalDevice"/>
+        <rdfs:comment xml:lang="en">Object property reportedForDevice</rdfs:comment>
+        <rdfs:label xml:lang="en">reportedForDevice</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://example.org/meddevice#actionDate -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#actionDate">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#FieldSafetyCorrectiveAction"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+        <rdfs:comment xml:lang="en">Data property actionDate</rdfs:comment>
+        <rdfs:label xml:lang="en">actionDate</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#affectedDeviceTypeName -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#affectedDeviceTypeName">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#Risk"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Data property affectedDeviceTypeName</rdfs:comment>
+        <rdfs:label xml:lang="en">affectedDeviceTypeName</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#authorizationNumber -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#authorizationNumber">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#Manufacturer"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Data property authorizationNumber</rdfs:comment>
+        <rdfs:label xml:lang="en">authorizationNumber</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#closureDate -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#closureDate">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#FieldSafetyCorrectiveAction"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+        <rdfs:comment xml:lang="en">Data property closureDate</rdfs:comment>
+        <rdfs:label xml:lang="en">closureDate</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#contactEmail -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#contactEmail">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#Manufacturer"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Data property contactEmail</rdfs:comment>
+        <rdfs:label xml:lang="en">contactEmail</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#correctiveActionTaken -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#correctiveActionTaken">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#Incident"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+        <rdfs:comment xml:lang="en">Data property correctiveActionTaken</rdfs:comment>
+        <rdfs:label xml:lang="en">correctiveActionTaken</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#countriesAffected -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#countriesAffected">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#FieldSafetyCorrectiveAction"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Data property countriesAffected</rdfs:comment>
+        <rdfs:label xml:lang="en">countriesAffected</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#description -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#description">
+        <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Data property description</rdfs:comment>
+        <rdfs:label xml:lang="en">description</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#detectionDate -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#detectionDate">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#Incident"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+        <rdfs:comment xml:lang="en">Data property detectionDate</rdfs:comment>
+        <rdfs:label xml:lang="en">detectionDate</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#deviceId -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#deviceId">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#MedicalDevice"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Data property deviceId</rdfs:comment>
+        <rdfs:label xml:lang="en">deviceId</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#deviceName -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#deviceName">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#MedicalDevice"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Data property deviceName</rdfs:comment>
+        <rdfs:label xml:lang="en">deviceName</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#devicesAffected -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#devicesAffected">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#FieldSafetyCorrectiveAction"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Data property devicesAffected</rdfs:comment>
+        <rdfs:label xml:lang="en">devicesAffected</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#eudamedFscaRef -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#eudamedFscaRef">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#FieldSafetyCorrectiveAction"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Data property eudamedFscaRef</rdfs:comment>
+        <rdfs:label xml:lang="en">eudamedFscaRef</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#eudamedIncidentRef -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#eudamedIncidentRef">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#Incident"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Data property eudamedIncidentRef</rdfs:comment>
+        <rdfs:label xml:lang="en">eudamedIncidentRef</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#eudamedSrn -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#eudamedSrn">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#Manufacturer"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Data property eudamedSrn</rdfs:comment>
+        <rdfs:label xml:lang="en">eudamedSrn</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#eventDate -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#eventDate">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#Incident"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+        <rdfs:comment xml:lang="en">Data property eventDate</rdfs:comment>
+        <rdfs:label xml:lang="en">eventDate</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#fscaId -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#fscaId">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#FieldSafetyCorrectiveAction"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Data property fscaId</rdfs:comment>
+        <rdfs:label xml:lang="en">fscaId</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#imdrfCode -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#imdrfCode">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#Risk"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Data property imdrfCode</rdfs:comment>
+        <rdfs:label xml:lang="en">imdrfCode</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#incidentId -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#incidentId">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#Incident"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Data property incidentId</rdfs:comment>
+        <rdfs:label xml:lang="en">incidentId</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#intendedPurpose -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#intendedPurpose">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#MedicalDevice"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Data property intendedPurpose</rdfs:comment>
+        <rdfs:label xml:lang="en">intendedPurpose</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#isActive -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#isActive">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#MedicalDevice"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+        <rdfs:comment xml:lang="en">Data property isActive</rdfs:comment>
+        <rdfs:label xml:lang="en">isActive</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#isImplantable -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#isImplantable">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#MedicalDevice"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+        <rdfs:comment xml:lang="en">Data property isImplantable</rdfs:comment>
+        <rdfs:label xml:lang="en">isImplantable</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#isIvd -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#isIvd">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#MedicalDevice"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+        <rdfs:comment xml:lang="en">Data property isIvd</rdfs:comment>
+        <rdfs:label xml:lang="en">isIvd</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#isReusable -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#isReusable">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#MedicalDevice"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+        <rdfs:comment xml:lang="en">Data property isReusable</rdfs:comment>
+        <rdfs:label xml:lang="en">isReusable</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#manufacturerId -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#manufacturerId">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#Manufacturer"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Data property manufacturerId</rdfs:comment>
+        <rdfs:label xml:lang="en">manufacturerId</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#outcome -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#outcome">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#Incident"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Data property outcome</rdfs:comment>
+        <rdfs:label xml:lang="en">outcome</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#patientAge -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#patientAge">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#Incident"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment xml:lang="en">Data property patientAge</rdfs:comment>
+        <rdfs:label xml:lang="en">patientAge</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#patientSex -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#patientSex">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#Incident"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Data property patientSex</rdfs:comment>
+        <rdfs:label xml:lang="en">patientSex</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#reportDate -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#reportDate">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#Incident"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+        <rdfs:comment xml:lang="en">Data property reportDate</rdfs:comment>
+        <rdfs:label xml:lang="en">reportDate</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#riskId -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#riskId">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#Risk"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Data property riskId</rdfs:comment>
+        <rdfs:label xml:lang="en">riskId</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#riskName -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#riskName">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#Risk"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Data property riskName</rdfs:comment>
+        <rdfs:label xml:lang="en">riskName</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#scope -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#scope">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#FieldSafetyCorrectiveAction"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Data property scope</rdfs:comment>
+        <rdfs:label xml:lang="en">scope</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#status -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#status">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#FieldSafetyCorrectiveAction"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Data property status</rdfs:comment>
+        <rdfs:label xml:lang="en">status</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/meddevice#udiDi -->
+
+
+    <owl:DatatypeProperty rdf:about="http://example.org/meddevice#udiDi">
+        <rdfs:domain rdf:resource="http://example.org/meddevice#MedicalDevice"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Data property udiDi</rdfs:comment>
+        <rdfs:label xml:lang="en">udiDi</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://example.org/meddevice#ActiveDevice -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#ActiveDevice">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#MedicalDevice"/>
+        <rdfs:comment xml:lang="en">Class ActiveDevice</rdfs:comment>
+        <rdfs:label xml:lang="en">ActiveDevice</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#ActiveImplant -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#ActiveImplant">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#ActiveDevice"/>
+        <rdfs:comment xml:lang="en">Class ActiveImplant</rdfs:comment>
+        <rdfs:label xml:lang="en">ActiveImplant</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#CompetentAuthority -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#CompetentAuthority">
+        <rdfs:comment xml:lang="en">Class CompetentAuthority</rdfs:comment>
+        <rdfs:label xml:lang="en">CompetentAuthority</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#ContaminationRisk -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#ContaminationRisk">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#Risk"/>
+        <rdfs:comment xml:lang="en">Class ContaminationRisk</rdfs:comment>
+        <rdfs:label xml:lang="en">ContaminationRisk</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#Country -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#Country">
+        <rdfs:comment xml:lang="en">Class Country</rdfs:comment>
+        <rdfs:label xml:lang="en">Country</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#CybersecurityRisk -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#CybersecurityRisk">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#Risk"/>
+        <rdfs:comment xml:lang="en">Class CybersecurityRisk</rdfs:comment>
+        <rdfs:label xml:lang="en">CybersecurityRisk</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#DiagnosticRisk -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#DiagnosticRisk">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#Risk"/>
+        <rdfs:comment xml:lang="en">Class DiagnosticRisk</rdfs:comment>
+        <rdfs:label xml:lang="en">DiagnosticRisk</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#FieldSafetyCorrectiveAction -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#FieldSafetyCorrectiveAction">
+        <rdfs:comment xml:lang="en">Class FieldSafetyCorrectiveAction</rdfs:comment>
+        <rdfs:label xml:lang="en">FieldSafetyCorrectiveAction</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#HighRiskDevice -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#HighRiskDevice">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#MedicalDevice"/>
+        <rdfs:comment xml:lang="en">Class HighRiskDevice</rdfs:comment>
+        <rdfs:label xml:lang="en">HighRiskDevice</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#IVDRRiskClass -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#IVDRRiskClass">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#RiskClass"/>
+        <rdfs:comment xml:lang="en">Class IVDRRiskClass</rdfs:comment>
+        <rdfs:label xml:lang="en">IVDRRiskClass</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#ImplantableActiveDevice -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#ImplantableActiveDevice">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#ImplantableDevice"/>
+        <rdfs:comment xml:lang="en">Class ImplantableActiveDevice</rdfs:comment>
+        <rdfs:label xml:lang="en">ImplantableActiveDevice</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#ImplantableDevice -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#ImplantableDevice">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#MedicalDevice"/>
+        <rdfs:comment xml:lang="en">Class ImplantableDevice</rdfs:comment>
+        <rdfs:label xml:lang="en">ImplantableDevice</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#InSituCorrection -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#InSituCorrection">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#FieldSafetyCorrectiveAction"/>
+        <rdfs:comment xml:lang="en">Class InSituCorrection</rdfs:comment>
+        <rdfs:label xml:lang="en">InSituCorrection</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#InVitroDiagnosticDevice -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#InVitroDiagnosticDevice">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#MedicalDevice"/>
+        <rdfs:comment xml:lang="en">Class InVitroDiagnosticDevice</rdfs:comment>
+        <rdfs:label xml:lang="en">InVitroDiagnosticDevice</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#Incident -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#Incident">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://example.org/meddevice#associatedWithRisk"/>
+                <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+                <owl:onClass rdf:resource="http://example.org/meddevice#Risk"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://example.org/meddevice#reportedForDevice"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://example.org/meddevice#MedicalDevice"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="en">Class Incident</rdfs:comment>
+        <rdfs:label xml:lang="en">Incident</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#InfectionRisk -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#InfectionRisk">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#Risk"/>
+        <rdfs:comment xml:lang="en">Class InfectionRisk</rdfs:comment>
+        <rdfs:label xml:lang="en">InfectionRisk</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#InjuryRisk -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#InjuryRisk">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#Risk"/>
+        <rdfs:comment xml:lang="en">Class InjuryRisk</rdfs:comment>
+        <rdfs:label xml:lang="en">InjuryRisk</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#InterferenceRisk -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#InterferenceRisk">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#Risk"/>
+        <rdfs:comment xml:lang="en">Class InterferenceRisk</rdfs:comment>
+        <rdfs:label xml:lang="en">InterferenceRisk</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#MDRRiskClass -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#MDRRiskClass">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#RiskClass"/>
+        <rdfs:comment xml:lang="en">Class MDRRiskClass</rdfs:comment>
+        <rdfs:label xml:lang="en">MDRRiskClass</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#MalfunctionRisk -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#MalfunctionRisk">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#Risk"/>
+        <rdfs:comment xml:lang="en">Class MalfunctionRisk</rdfs:comment>
+        <rdfs:label xml:lang="en">MalfunctionRisk</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#Manufacturer -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#Manufacturer">
+        <rdfs:comment xml:lang="en">Class Manufacturer</rdfs:comment>
+        <rdfs:label xml:lang="en">Manufacturer</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#MaterialRisk -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#MaterialRisk">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#Risk"/>
+        <rdfs:comment xml:lang="en">Class MaterialRisk</rdfs:comment>
+        <rdfs:label xml:lang="en">MaterialRisk</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#MedicalDevice -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#MedicalDevice">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://example.org/meddevice#hasRiskClass"/>
+                <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+                <owl:onClass rdf:resource="http://example.org/meddevice#RiskClass"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://example.org/meddevice#hasManufacturer"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://example.org/meddevice#Manufacturer"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="en">Class MedicalDevice</rdfs:comment>
+        <rdfs:label xml:lang="en">MedicalDevice</rdfs:label>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/Medical_device"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#NearMissIncident -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#NearMissIncident">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#Incident"/>
+        <rdfs:comment xml:lang="en">Class NearMissIncident</rdfs:comment>
+        <rdfs:label xml:lang="en">NearMissIncident</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#ProbabilityLevel -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#ProbabilityLevel">
+        <rdfs:comment xml:lang="en">Class ProbabilityLevel</rdfs:comment>
+        <rdfs:label xml:lang="en">ProbabilityLevel</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#RadiationRisk -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#RadiationRisk">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#Risk"/>
+        <rdfs:comment xml:lang="en">Class RadiationRisk</rdfs:comment>
+        <rdfs:label xml:lang="en">RadiationRisk</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#Recall -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#Recall">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#FieldSafetyCorrectiveAction"/>
+        <rdfs:comment xml:lang="en">Class Recall</rdfs:comment>
+        <rdfs:label xml:lang="en">Recall</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#RegulatoryFramework -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#RegulatoryFramework">
+        <rdfs:comment xml:lang="en">Class RegulatoryFramework</rdfs:comment>
+        <rdfs:label xml:lang="en">RegulatoryFramework</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#Risk -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#Risk">
+        <rdfs:comment xml:lang="en">Class Risk</rdfs:comment>
+        <rdfs:label xml:lang="en">Risk</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#RiskCategory -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#RiskCategory">
+        <rdfs:comment xml:lang="en">Class RiskCategory</rdfs:comment>
+        <rdfs:label xml:lang="en">RiskCategory</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#RiskClass -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#RiskClass">
+        <rdfs:comment xml:lang="en">Class RiskClass</rdfs:comment>
+        <rdfs:label xml:lang="en">RiskClass</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#SafetyAlert -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#SafetyAlert">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#FieldSafetyCorrectiveAction"/>
+        <rdfs:comment xml:lang="en">Class SafetyAlert</rdfs:comment>
+        <rdfs:label xml:lang="en">SafetyAlert</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#SelfTestDevice -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#SelfTestDevice">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#InVitroDiagnosticDevice"/>
+        <rdfs:comment xml:lang="en">Class SelfTestDevice</rdfs:comment>
+        <rdfs:label xml:lang="en">SelfTestDevice</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#SeriousIncident -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#SeriousIncident">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#Incident"/>
+        <rdfs:comment xml:lang="en">Class SeriousIncident</rdfs:comment>
+        <rdfs:label xml:lang="en">SeriousIncident</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#SeverityLevel -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#SeverityLevel">
+        <rdfs:comment xml:lang="en">Class SeverityLevel</rdfs:comment>
+        <rdfs:label xml:lang="en">SeverityLevel</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#SingleUseDevice -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#SingleUseDevice">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#MedicalDevice"/>
+        <rdfs:comment xml:lang="en">Class SingleUseDevice</rdfs:comment>
+        <rdfs:label xml:lang="en">SingleUseDevice</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#SoftwareRisk -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#SoftwareRisk">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#Risk"/>
+        <rdfs:comment xml:lang="en">Class SoftwareRisk</rdfs:comment>
+        <rdfs:label xml:lang="en">SoftwareRisk</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/meddevice#UserNotice -->
+
+
+    <owl:Class rdf:about="http://example.org/meddevice#UserNotice">
+        <rdfs:subClassOf rdf:resource="http://example.org/meddevice#FieldSafetyCorrectiveAction"/>
+        <rdfs:comment xml:lang="en">Class UserNotice</rdfs:comment>
+        <rdfs:label xml:lang="en">UserNotice</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://dbpedia.org/resource/European_Union -->
+
+
+    <owl:NamedIndividual rdf:about="http://dbpedia.org/resource/European_Union">
+        <owl:sameAs rdf:resource="http://example.org/meddevice#EuropeanUnion"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#EuropeanUnion -->
+
+
+    <rdf:Description rdf:about="http://example.org/meddevice#EuropeanUnion"/>
+    
+
+
+    <!-- http://dbpedia.org/resource/Germany -->
+
+
+    <owl:NamedIndividual rdf:about="http://dbpedia.org/resource/Germany">
+        <owl:sameAs rdf:resource="http://example.org/meddevice#Germany"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#Germany -->
+
+
+    <rdf:Description rdf:about="http://example.org/meddevice#Germany"/>
+    
+
+
+    <!-- http://example.org/meddevice#Authority_Agence_f_d_rale_des_m_dicaments_et_des_produits_de_sant_AFMP -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#Authority_Agence_f_d_rale_des_m_dicaments_et_des_produits_de_sant_AFMP">
+        <rdf:type rdf:resource="http://example.org/meddevice#CompetentAuthority"/>
+        <rdfs:comment xml:lang="en">Competent authority</rdfs:comment>
+        <rdfs:label xml:lang="en">Agence fédérale des médicaments et des produits de santé (AFMPS)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#Authority_Agence_nationale_de_s_curit_du_m_dicament_ANSM -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#Authority_Agence_nationale_de_s_curit_du_m_dicament_ANSM">
+        <rdf:type rdf:resource="http://example.org/meddevice#CompetentAuthority"/>
+        <rdfs:comment xml:lang="en">Competent authority</rdfs:comment>
+        <rdfs:label xml:lang="en">Agence nationale de sécurité du médicament (ANSM)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#Authority_Bundesinstitut_f_r_Arzneimittel_und_Medizinprodukte_BfArM -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#Authority_Bundesinstitut_f_r_Arzneimittel_und_Medizinprodukte_BfArM">
+        <rdf:type rdf:resource="http://example.org/meddevice#CompetentAuthority"/>
+        <rdfs:comment xml:lang="en">Competent authority</rdfs:comment>
+        <rdfs:label xml:lang="en">Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#Authority_Health_Products_Regulatory_Authority_HPRA -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#Authority_Health_Products_Regulatory_Authority_HPRA">
+        <rdf:type rdf:resource="http://example.org/meddevice#CompetentAuthority"/>
+        <rdfs:comment xml:lang="en">Competent authority</rdfs:comment>
+        <rdfs:label xml:lang="en">Health Products Regulatory Authority (HPRA)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#Authority_L_kemedelsverket_MPA -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#Authority_L_kemedelsverket_MPA">
+        <rdf:type rdf:resource="http://example.org/meddevice#CompetentAuthority"/>
+        <rdfs:comment xml:lang="en">Competent authority</rdfs:comment>
+        <rdfs:label xml:lang="en">Läkemedelsverket (MPA)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#Authority_Medicines_and_Healthcare_products_Regulatory_Agency_MHRA -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#Authority_Medicines_and_Healthcare_products_Regulatory_Agency_MHRA">
+        <rdf:type rdf:resource="http://example.org/meddevice#CompetentAuthority"/>
+        <rdfs:comment xml:lang="en">Competent authority</rdfs:comment>
+        <rdfs:label xml:lang="en">Medicines and Healthcare products Regulatory Agency (MHRA)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#Authority_Rijksinstituut_voor_Volksgezondheid_en_Milieu_RIVM -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#Authority_Rijksinstituut_voor_Volksgezondheid_en_Milieu_RIVM">
+        <rdf:type rdf:resource="http://example.org/meddevice#CompetentAuthority"/>
+        <rdfs:comment xml:lang="en">Competent authority</rdfs:comment>
+        <rdfs:label xml:lang="en">Rijksinstituut voor Volksgezondheid en Milieu (RIVM)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#Authority_Swissmedic -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#Authority_Swissmedic">
+        <rdf:type rdf:resource="http://example.org/meddevice#CompetentAuthority"/>
+        <rdfs:comment xml:lang="en">Competent authority</rdfs:comment>
+        <rdfs:label xml:lang="en">Swissmedic</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#Belgium -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#Belgium">
+        <rdf:type rdf:resource="http://example.org/meddevice#Country"/>
+        <rdfs:comment xml:lang="en">Country individual</rdfs:comment>
+        <rdfs:label xml:lang="en">Belgium</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#ClassC -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#ClassC">
+        <rdf:type rdf:resource="http://example.org/meddevice#RiskClass"/>
+        <rdfs:comment xml:lang="en">Risk class individual</rdfs:comment>
+        <rdfs:label xml:lang="en">ClassC</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#ClassD -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#ClassD">
+        <rdf:type rdf:resource="http://example.org/meddevice#RiskClass"/>
+        <rdfs:comment xml:lang="en">Risk class individual</rdfs:comment>
+        <rdfs:label xml:lang="en">ClassD</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#ClassIII -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#ClassIII">
+        <rdf:type rdf:resource="http://example.org/meddevice#RiskClass"/>
+        <rdfs:comment xml:lang="en">Risk class individual</rdfs:comment>
+        <rdfs:label xml:lang="en">ClassIII</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#ClassIIa -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#ClassIIa">
+        <rdf:type rdf:resource="http://example.org/meddevice#RiskClass"/>
+        <rdfs:comment xml:lang="en">Risk class individual</rdfs:comment>
+        <rdfs:label xml:lang="en">ClassIIa</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#ClassIIb -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#ClassIIb">
+        <rdf:type rdf:resource="http://example.org/meddevice#RiskClass"/>
+        <rdfs:comment xml:lang="en">Risk class individual</rdfs:comment>
+        <rdfs:label xml:lang="en">ClassIIb</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#Critical -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#Critical">
+        <rdf:type rdf:resource="http://example.org/meddevice#SeverityLevel"/>
+        <rdfs:comment xml:lang="en">Severity level</rdfs:comment>
+        <rdfs:label xml:lang="en">Critical</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_001 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_001">
+        <rdf:type rdf:resource="http://example.org/meddevice#ImplantableActiveDevice"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_001"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassIII"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#MDR"/>
+        <deviceId>DEV-001</deviceId>
+        <deviceName>HeartMate 3 LVAD</deviceName>
+        <intendedPurpose>Ventricular assist device for end-stage heart failure</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isReusable>
+        <udiDi>(01)00380740009095</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">HeartMate 3 LVAD</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_002 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_002">
+        <rdf:type rdf:resource="http://example.org/meddevice#ActiveImplant"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_001"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassIII"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#MDR"/>
+        <deviceId>DEV-002</deviceId>
+        <deviceName>Micra AV Transcatheter Pacing System</deviceName>
+        <intendedPurpose>Leadless cardiac pacemaker for atrioventricular synchrony</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isReusable>
+        <udiDi>(01)00380740009112</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">Micra AV Transcatheter Pacing System</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_003 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_003">
+        <rdf:type rdf:resource="http://example.org/meddevice#ImplantableDevice"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_002"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassIII"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#MDR"/>
+        <deviceId>DEV-003</deviceId>
+        <deviceName>Portico Transcatheter Heart Valve</deviceName>
+        <intendedPurpose>Transcatheter aortic valve replacement (TAVI)</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isReusable>
+        <udiDi>(01)00800002222291</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">Portico Transcatheter Heart Valve</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_004 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_004">
+        <rdf:type rdf:resource="http://example.org/meddevice#ImplantableActiveDevice"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_006"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassIIb"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#MDR"/>
+        <deviceId>DEV-004</deviceId>
+        <deviceName>SYNERGY Stent System</deviceName>
+        <intendedPurpose>Drug-eluting coronary stent</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isReusable>
+        <udiDi>(01)08714729002817</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">SYNERGY Stent System</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_005 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_005">
+        <rdf:type rdf:resource="http://example.org/meddevice#ActiveImplant"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_006"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassIII"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#MDR"/>
+        <deviceId>DEV-005</deviceId>
+        <deviceName>ACUITY X4 Quadripolar LV Lead</deviceName>
+        <intendedPurpose>Cardiac resynchronization therapy lead</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isReusable>
+        <udiDi>(01)08714729004873</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">ACUITY X4 Quadripolar LV Lead</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_006 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_006">
+        <rdf:type rdf:resource="http://example.org/meddevice#SingleUseDevice"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_004"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassIIb"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#MDR"/>
+        <deviceId>DEV-006</deviceId>
+        <deviceName>STELLAREX Drug-Coated Balloon</deviceName>
+        <intendedPurpose>Peripheral artery drug-coated angioplasty balloon</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isReusable>
+        <udiDi>(01)08718998000001</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">STELLAREX Drug-Coated Balloon</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_007 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_007">
+        <rdf:type rdf:resource="http://example.org/meddevice#ActiveDevice"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_003"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassIIa"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#MDR"/>
+        <deviceId>DEV-007</deviceId>
+        <deviceName>ACUSON Sequoia Ultrasound</deviceName>
+        <intendedPurpose>Diagnostic ultrasound imaging system</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isReusable>
+        <udiDi>(01)04054839450001</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">ACUSON Sequoia Ultrasound</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_008 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_008">
+        <rdf:type rdf:resource="http://example.org/meddevice#ActiveDevice"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_003"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassIIa"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#MDR"/>
+        <deviceId>DEV-008</deviceId>
+        <deviceName>MAGNETOM Vida MRI System</deviceName>
+        <intendedPurpose>Magnetic resonance imaging system 3T</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isReusable>
+        <udiDi>(01)04054839460002</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">MAGNETOM Vida MRI System</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_009 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_009">
+        <rdf:type rdf:resource="http://example.org/meddevice#ImplantableDevice"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_010"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassIII"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#MDR"/>
+        <deviceId>DEV-009</deviceId>
+        <deviceName>Persona Knee System</deviceName>
+        <intendedPurpose>Total knee arthroplasty implant system</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isReusable>
+        <udiDi>(01)07612345001001</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">Persona Knee System</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_010 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_010">
+        <rdf:type rdf:resource="http://example.org/meddevice#ImplantableDevice"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_007"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassIII"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#MDR"/>
+        <deviceId>DEV-010</deviceId>
+        <deviceName>TRITON Total Hip System</deviceName>
+        <intendedPurpose>Ceramic-on-ceramic total hip replacement</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isReusable>
+        <udiDi>(01)09876543002002</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">TRITON Total Hip System</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_011 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_011">
+        <rdf:type rdf:resource="http://example.org/meddevice#ActiveImplant"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_011"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassIII"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#MDR"/>
+        <deviceId>DEV-011</deviceId>
+        <deviceName>Iluvien Intravitreal Implant</deviceName>
+        <intendedPurpose>Sustained-release fluocinolone acetonide ocular implant</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isReusable>
+        <udiDi>(01)05391520001011</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">Iluvien Intravitreal Implant</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_012 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_012">
+        <rdf:type rdf:resource="http://example.org/meddevice#ActiveImplant"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_008"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassIII"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#MDR"/>
+        <deviceId>DEV-012</deviceId>
+        <deviceName>Viva Cardiac Resynchronization Defibrillator</deviceName>
+        <intendedPurpose>Cardiac resynchronization therapy with defibrillation</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isReusable>
+        <udiDi>(01)04012099001012</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">Viva Cardiac Resynchronization Defibrillator</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_013 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_013">
+        <rdf:type rdf:resource="http://example.org/meddevice#ActiveDevice"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_012"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassIIb"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#MDR"/>
+        <deviceId>DEV-013</deviceId>
+        <deviceName>ATERA Mechanical Ventilator</deviceName>
+        <intendedPurpose>ICU mechanical ventilator with pressure and volume modes</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isReusable>
+        <udiDi>(01)04046539001013</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">ATERA Mechanical Ventilator</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_014 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_014">
+        <rdf:type rdf:resource="http://example.org/meddevice#ActiveDevice"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_004"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassIIa"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#MDR"/>
+        <deviceId>DEV-014</deviceId>
+        <deviceName>Lumify Portable Ultrasound</deviceName>
+        <intendedPurpose>Handheld point-of-care ultrasound probe</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isReusable>
+        <udiDi>(01)08718998001014</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">Lumify Portable Ultrasound</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_015 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_015">
+        <rdf:type rdf:resource="http://example.org/meddevice#ActiveDevice"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_013"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassIIb"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#MDR"/>
+        <deviceId>DEV-015</deviceId>
+        <deviceName>Hemodialysis Machine 5008S</deviceName>
+        <intendedPurpose>High-volume online hemodiafiltration machine</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isReusable>
+        <udiDi>(01)04547597001015</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">Hemodialysis Machine 5008S</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_016 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_016">
+        <rdf:type rdf:resource="http://example.org/meddevice#InVitroDiagnosticDevice"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_005"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassC"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#IVDR"/>
+        <deviceId>DEV-016</deviceId>
+        <deviceName>cobas e 801 Immunoassay Analyzer</deviceName>
+        <intendedPurpose>Automated immunoassay analyzer for clinical laboratory</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isReusable>
+        <udiDi>(01)04015630001016</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">cobas e 801 Immunoassay Analyzer</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_017 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_017">
+        <rdf:type rdf:resource="http://example.org/meddevice#InVitroDiagnosticDevice"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_005"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassC"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#IVDR"/>
+        <deviceId>DEV-017</deviceId>
+        <deviceName>cobas SARS-CoV-2 RT-PCR Test</deviceName>
+        <intendedPurpose>Molecular diagnostic test for SARS-CoV-2 detection</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isReusable>
+        <udiDi>(01)04015630001017</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">cobas SARS-CoV-2 RT-PCR Test</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_018 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_018">
+        <rdf:type rdf:resource="http://example.org/meddevice#InVitroDiagnosticDevice"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_015"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassD"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#IVDR"/>
+        <deviceId>DEV-018</deviceId>
+        <deviceName>VIDAS HIV DUO Ultra</deviceName>
+        <intendedPurpose>Combined HIV Ag/Ab detection assay</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isReusable>
+        <udiDi>(01)03760027001018</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">VIDAS HIV DUO Ultra</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_019 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_019">
+        <rdf:type rdf:resource="http://example.org/meddevice#InVitroDiagnosticDevice"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_014"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassC"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#IVDR"/>
+        <deviceId>DEV-019</deviceId>
+        <deviceName>PROGENSA PCA3 Assay</deviceName>
+        <intendedPurpose>Urine-based prostate cancer diagnosis assay</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isReusable>
+        <udiDi>(01)07000087001019</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">PROGENSA PCA3 Assay</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_020 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_020">
+        <rdf:type rdf:resource="http://example.org/meddevice#InVitroDiagnosticDevice"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_002"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassD"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#IVDR"/>
+        <deviceId>DEV-020</deviceId>
+        <deviceName>Harmony Prenatal Test</deviceName>
+        <intendedPurpose>Non-invasive prenatal testing (NIPT) for aneuploidies</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isReusable>
+        <udiDi>(01)00800002001020</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">Harmony Prenatal Test</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_021 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_021">
+        <rdf:type rdf:resource="http://example.org/meddevice#SelfTestDevice"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_009"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassC"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#IVDR"/>
+        <deviceId>DEV-021</deviceId>
+        <deviceName>OPTIGA Glucose Monitoring System</deviceName>
+        <intendedPurpose>Continuous glucose monitor for patients with diabetes</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isReusable>
+        <udiDi>(01)07300000001021</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">OPTIGA Glucose Monitoring System</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_022 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_022">
+        <rdf:type rdf:resource="http://example.org/meddevice#ActiveDevice"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_009"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassIIa"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#MDR"/>
+        <deviceId>DEV-022</deviceId>
+        <deviceName>BeneVision N1 Patient Monitor</deviceName>
+        <intendedPurpose>Portable patient monitor for vital signs</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isReusable>
+        <udiDi>(01)07300000001022</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">BeneVision N1 Patient Monitor</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_023 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_023">
+        <rdf:type rdf:resource="http://example.org/meddevice#ActiveImplant"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_008"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassIII"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#MDR"/>
+        <deviceId>DEV-023</deviceId>
+        <deviceName>Tivoli II Cochlear Implant</deviceName>
+        <intendedPurpose>Active cochlear implant for sensorineural hearing loss</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isReusable>
+        <udiDi>(01)04012099001023</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">Tivoli II Cochlear Implant</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_024 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_024">
+        <rdf:type rdf:resource="http://example.org/meddevice#ActiveDevice"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_002"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassIIb"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#MDR"/>
+        <deviceId>DEV-024</deviceId>
+        <deviceName>Infusion Pump Plum 360</deviceName>
+        <intendedPurpose>Large volume infusion pump with drug library</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isReusable>
+        <udiDi>(01)00800002001024</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">Infusion Pump Plum 360</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#DEV_025 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#DEV_025">
+        <rdf:type rdf:resource="http://example.org/meddevice#ImplantableDevice"/>
+        <hasManufacturer rdf:resource="http://example.org/meddevice#MAN_011"/>
+        <hasRiskClass rdf:resource="http://example.org/meddevice#ClassIII"/>
+        <regulatedBy rdf:resource="http://example.org/meddevice#MDR"/>
+        <deviceId>DEV-025</deviceId>
+        <deviceName>ValveXpert Transcatheter Mitral Valve</deviceName>
+        <intendedPurpose>Transcatheter mitral valve replacement system</intendedPurpose>
+        <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isActive>
+        <isImplantable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isImplantable>
+        <isIvd rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isIvd>
+        <isReusable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isReusable>
+        <udiDi>(01)05391520001025</udiDi>
+        <rdfs:comment xml:lang="en">Device from CSV</rdfs:comment>
+        <rdfs:label xml:lang="en">ValveXpert Transcatheter Mitral Valve</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#Denmark -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#Denmark">
+        <rdf:type rdf:resource="http://example.org/meddevice#Country"/>
+        <rdfs:comment xml:lang="en">Country individual</rdfs:comment>
+        <rdfs:label xml:lang="en">Denmark</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#EuropeanUnion -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#EuropeanUnion">
+        <rdfs:label xml:lang="en">European Union</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#FSCA_001 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#FSCA_001">
+        <rdf:type rdf:resource="http://example.org/meddevice#SafetyAlert"/>
+        <correctiveActionFor rdf:resource="http://example.org/meddevice#INC_001"/>
+        <actionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-02-01</actionDate>
+        <countriesAffected>EU-wide</countriesAffected>
+        <description>Safety alert issued to all implanting centres regarding anticoagulation protocol update for HeartMate 3 to reduce device thrombosis risk. INR target range revised to 2.0–3.0.</description>
+        <devicesAffected>850</devicesAffected>
+        <eudamedFscaRef>EU-FSCA-2024-000001</eudamedFscaRef>
+        <fscaId>FSCA-001</fscaId>
+        <scope>All HeartMate 3 LVAD units implanted since 2020</scope>
+        <status>Open</status>
+        <rdfs:comment xml:lang="en">Safety alert issued to all implanting centres regarding anticoagulation protocol update for HeartMate 3 to reduce device thrombosis risk. INR target range revised to 2.0–3.0.</rdfs:comment>
+        <rdfs:label xml:lang="en">FSCA-001 SafetyAlert</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#FSCA_002 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#FSCA_002">
+        <rdf:type rdf:resource="http://example.org/meddevice#Recall"/>
+        <correctiveActionFor rdf:resource="http://example.org/meddevice#INC_002"/>
+        <actionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-02-28</actionDate>
+        <closureDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-05-31</closureDate>
+        <countriesAffected>EU-wide + UK</countriesAffected>
+        <description>Voluntary recall of affected Micra AV lots due to premature battery depletion. Replacement units provided. 97% of affected devices successfully replaced.</description>
+        <devicesAffected>1240</devicesAffected>
+        <eudamedFscaRef>EU-FSCA-2024-000002</eudamedFscaRef>
+        <fscaId>FSCA-002</fscaId>
+        <scope>Micra AV lots manufactured between 2022-09 and 2023-03</scope>
+        <status>Closed</status>
+        <rdfs:comment xml:lang="en">Voluntary recall of affected Micra AV lots due to premature battery depletion. Replacement units provided. 97% of affected devices successfully replaced.</rdfs:comment>
+        <rdfs:label xml:lang="en">FSCA-002 Recall</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#FSCA_003 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#FSCA_003">
+        <rdf:type rdf:resource="http://example.org/meddevice#InSituCorrection"/>
+        <correctiveActionFor rdf:resource="http://example.org/meddevice#INC_003"/>
+        <actionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-03-15</actionDate>
+        <closureDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-06-30</closureDate>
+        <countriesAffected>EU-wide</countriesAffected>
+        <description>Enhanced deployment training and updated IFU for Portico valve implantation technique. New implantation checklist mandatory for all TAVI centres.</description>
+        <devicesAffected>320</devicesAffected>
+        <eudamedFscaRef>EU-FSCA-2024-000003</eudamedFscaRef>
+        <fscaId>FSCA-003</fscaId>
+        <scope>Portico THV sizes 23mm and 25mm from lots before 2023-11</scope>
+        <status>Closed</status>
+        <rdfs:comment xml:lang="en">Enhanced deployment training and updated IFU for Portico valve implantation technique. New implantation checklist mandatory for all TAVI centres.</rdfs:comment>
+        <rdfs:label xml:lang="en">FSCA-003 InSituCorrection</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#FSCA_004 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#FSCA_004">
+        <rdf:type rdf:resource="http://example.org/meddevice#SafetyAlert"/>
+        <correctiveActionFor rdf:resource="http://example.org/meddevice#INC_005"/>
+        <actionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-04-10</actionDate>
+        <countriesAffected>EU-wide</countriesAffected>
+        <description>Safety communication to implanting cardiologists regarding optimal fixation technique for ACUITY X4 lead. Enhanced fluoroscopy verification protocol at implantation.</description>
+        <devicesAffected>2100</devicesAffected>
+        <eudamedFscaRef>EU-FSCA-2024-000004</eudamedFscaRef>
+        <fscaId>FSCA-004</fscaId>
+        <scope>All ACUITY X4 quadripolar LV leads</scope>
+        <status>Open</status>
+        <rdfs:comment xml:lang="en">Safety communication to implanting cardiologists regarding optimal fixation technique for ACUITY X4 lead. Enhanced fluoroscopy verification protocol at implantation.</rdfs:comment>
+        <rdfs:label xml:lang="en">FSCA-004 SafetyAlert</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#FSCA_005 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#FSCA_005">
+        <rdf:type rdf:resource="http://example.org/meddevice#InSituCorrection"/>
+        <correctiveActionFor rdf:resource="http://example.org/meddevice#INC_007"/>
+        <actionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-05-20</actionDate>
+        <closureDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-09-30</closureDate>
+        <countriesAffected>EU-wide + Switzerland</countriesAffected>
+        <description>Enhanced surveillance programme: annual DEXA scan and serum particle monitoring for patients with affected tibial inserts. Patients contacted individually.</description>
+        <devicesAffected>780</devicesAffected>
+        <eudamedFscaRef>EU-FSCA-2024-000005</eudamedFscaRef>
+        <fscaId>FSCA-005</fscaId>
+        <scope>Persona Knee tibial inserts with lot numbers PN-2019-* to PN-2021-*</scope>
+        <status>Closed</status>
+        <rdfs:comment xml:lang="en">Enhanced surveillance programme: annual DEXA scan and serum particle monitoring for patients with affected tibial inserts. Patients contacted individually.</rdfs:comment>
+        <rdfs:label xml:lang="en">FSCA-005 InSituCorrection</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#FSCA_006 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#FSCA_006">
+        <rdf:type rdf:resource="http://example.org/meddevice#Recall"/>
+        <correctiveActionFor rdf:resource="http://example.org/meddevice#INC_008"/>
+        <actionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-05-30</actionDate>
+        <countriesAffected>EU-wide</countriesAffected>
+        <description>Urgent safety recall due to elevated metal ion levels. Revision surgery recommended for patients with serum cobalt &gt;7 ppb or symptomatic ALTR. Replacement implants provided.</description>
+        <devicesAffected>540</devicesAffected>
+        <eudamedFscaRef>EU-FSCA-2024-000006</eudamedFscaRef>
+        <fscaId>FSCA-006</fscaId>
+        <scope>TRITON Total Hip ceramic-on-ceramic 28mm heads from lots TH-2020-* and TH-2021-*</scope>
+        <status>Open</status>
+        <rdfs:comment xml:lang="en">Urgent safety recall due to elevated metal ion levels. Revision surgery recommended for patients with serum cobalt &gt;7 ppb or symptomatic ALTR. Replacement implants provided.</rdfs:comment>
+        <rdfs:label xml:lang="en">FSCA-006 Recall</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#FSCA_007 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#FSCA_007">
+        <rdf:type rdf:resource="http://example.org/meddevice#UserNotice"/>
+        <correctiveActionFor rdf:resource="http://example.org/meddevice#INC_009"/>
+        <actionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-05-25</actionDate>
+        <closureDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-07-31</closureDate>
+        <countriesAffected>EU-wide + UK</countriesAffected>
+        <description>Urgent safety notice regarding MRI scanning protocol. Updated MRI-conditional guidelines issued. Mandatory reprogramming required before any MRI scan. Programmer software update v3.2 released.</description>
+        <devicesAffected>4300</devicesAffected>
+        <eudamedFscaRef>EU-FSCA-2024-000007</eudamedFscaRef>
+        <fscaId>FSCA-007</fscaId>
+        <scope>All Viva CRT-D devices</scope>
+        <status>Closed</status>
+        <rdfs:comment xml:lang="en">Urgent safety notice regarding MRI scanning protocol. Updated MRI-conditional guidelines issued. Mandatory reprogramming required before any MRI scan. Programmer software update v3.2 released.</rdfs:comment>
+        <rdfs:label xml:lang="en">FSCA-007 UserNotice</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#FSCA_008 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#FSCA_008">
+        <rdf:type rdf:resource="http://example.org/meddevice#Recall"/>
+        <correctiveActionFor rdf:resource="http://example.org/meddevice#INC_010"/>
+        <actionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-06-05</actionDate>
+        <closureDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-15</closureDate>
+        <countriesAffected>EU-wide</countriesAffected>
+        <description>Software recall: mandatory update to version 2.2.0 resolving FiO2 calibration error. Biomedical engineers visited all affected units within 14 days. Field service documentation required.</description>
+        <devicesAffected>180</devicesAffected>
+        <eudamedFscaRef>EU-FSCA-2024-000008</eudamedFscaRef>
+        <fscaId>FSCA-008</fscaId>
+        <scope>ATERA ventilators with software version 2.1.3</scope>
+        <status>Closed</status>
+        <rdfs:comment xml:lang="en">Software recall: mandatory update to version 2.2.0 resolving FiO2 calibration error. Biomedical engineers visited all affected units within 14 days. Field service documentation required.</rdfs:comment>
+        <rdfs:label xml:lang="en">FSCA-008 Recall</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#FSCA_009 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#FSCA_009">
+        <rdf:type rdf:resource="http://example.org/meddevice#UserNotice"/>
+        <correctiveActionFor rdf:resource="http://example.org/meddevice#INC_011"/>
+        <actionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-06-20</actionDate>
+        <closureDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-09-30</closureDate>
+        <countriesAffected>EU-wide</countriesAffected>
+        <description>Customer field notification regarding biotin interference in TSH assay. Updated sample preparation protocol and interference screening algorithm released via software update 4.1.2.</description>
+        <devicesAffected>620</devicesAffected>
+        <eudamedFscaRef>EU-FSCA-2024-000009</eudamedFscaRef>
+        <fscaId>FSCA-009</fscaId>
+        <scope>All cobas e 801 immunoassay analysers</scope>
+        <status>Closed</status>
+        <rdfs:comment xml:lang="en">Customer field notification regarding biotin interference in TSH assay. Updated sample preparation protocol and interference screening algorithm released via software update 4.1.2.</rdfs:comment>
+        <rdfs:label xml:lang="en">FSCA-009 UserNotice</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#FSCA_010 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#FSCA_010">
+        <rdf:type rdf:resource="http://example.org/meddevice#Recall"/>
+        <correctiveActionFor rdf:resource="http://example.org/meddevice#INC_012"/>
+        <actionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-06-30</actionDate>
+        <closureDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-31</closureDate>
+        <countriesAffected>EU-wide + Norway + Iceland</countriesAffected>
+        <description>Immediate quarantine and replacement of affected reagent lots. Reflex testing protocol issued. All positive results from affected lots to be re-confirmed. New primer design covering BA.2.86 released.</description>
+        <devicesAffected>12500 tests</devicesAffected>
+        <eudamedFscaRef>EU-FSCA-2024-000010</eudamedFscaRef>
+        <fscaId>FSCA-010</fscaId>
+        <scope>cobas SARS-CoV-2 RT-PCR reagent lot numbers CV-2024-0312 to CV-2024-0318</scope>
+        <status>Closed</status>
+        <rdfs:comment xml:lang="en">Immediate quarantine and replacement of affected reagent lots. Reflex testing protocol issued. All positive results from affected lots to be re-confirmed. New primer design covering BA.2.86 released.</rdfs:comment>
+        <rdfs:label xml:lang="en">FSCA-010 Recall</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#FSCA_011 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#FSCA_011">
+        <rdf:type rdf:resource="http://example.org/meddevice#InSituCorrection"/>
+        <correctiveActionFor rdf:resource="http://example.org/meddevice#INC_014"/>
+        <actionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-01</actionDate>
+        <countriesAffected>EU-wide</countriesAffected>
+        <description>Enhanced calibration protocol issued. Firmware update v1.8.5 mandatory improving temperature compensation algorithm. Patients instructed to perform confirmatory finger-stick at glucose readings &lt;4.5 or &gt;13.9 mmol/L.</description>
+        <devicesAffected>3200</devicesAffected>
+        <eudamedFscaRef>EU-FSCA-2024-000011</eudamedFscaRef>
+        <fscaId>FSCA-011</fscaId>
+        <scope>All OPTIGA CGM sensors from manufacturing site GE-SGP-2</scope>
+        <status>Open</status>
+        <rdfs:comment xml:lang="en">Enhanced calibration protocol issued. Firmware update v1.8.5 mandatory improving temperature compensation algorithm. Patients instructed to perform confirmatory finger-stick at glucose readings &lt;4.5 or &gt;13.9 mmol/L.</rdfs:comment>
+        <rdfs:label xml:lang="en">FSCA-011 InSituCorrection</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#FSCA_012 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#FSCA_012">
+        <rdf:type rdf:resource="http://example.org/meddevice#Recall"/>
+        <correctiveActionFor rdf:resource="http://example.org/meddevice#INC_015"/>
+        <actionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-20</actionDate>
+        <closureDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-10-31</closureDate>
+        <countriesAffected>EU-wide + UK + Norway</countriesAffected>
+        <description>Urgent recall and remote software update. Drug library version 4.3.0 deployed correcting decimal point error. All units verified by biomedical engineering before return to clinical use.</description>
+        <devicesAffected>2870</devicesAffected>
+        <eudamedFscaRef>EU-FSCA-2024-000012</eudamedFscaRef>
+        <fscaId>FSCA-012</fscaId>
+        <scope>Plum 360 infusion pumps with drug library version 4.2.1</scope>
+        <status>Closed</status>
+        <rdfs:comment xml:lang="en">Urgent recall and remote software update. Drug library version 4.3.0 deployed correcting decimal point error. All units verified by biomedical engineering before return to clinical use.</rdfs:comment>
+        <rdfs:label xml:lang="en">FSCA-012 Recall</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#FSCA_013 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#FSCA_013">
+        <rdf:type rdf:resource="http://example.org/meddevice#SafetyAlert"/>
+        <correctiveActionFor rdf:resource="http://example.org/meddevice#INC_016"/>
+        <actionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-09-10</actionDate>
+        <countriesAffected>EU-wide</countriesAffected>
+        <description>Safety communication regarding outflow graft kinking risk. Updated surgical technique for graft routing issued. Mandatory follow-up CT at 6 months for patients with affected lot numbers.</description>
+        <devicesAffected>420</devicesAffected>
+        <eudamedFscaRef>EU-FSCA-2024-000013</eudamedFscaRef>
+        <fscaId>FSCA-013</fscaId>
+        <scope>All HeartMate 3 LVAD units with outflow graft lot OG-2022-*</scope>
+        <status>Open</status>
+        <rdfs:comment xml:lang="en">Safety communication regarding outflow graft kinking risk. Updated surgical technique for graft routing issued. Mandatory follow-up CT at 6 months for patients with affected lot numbers.</rdfs:comment>
+        <rdfs:label xml:lang="en">FSCA-013 SafetyAlert</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#FSCA_014 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#FSCA_014">
+        <rdf:type rdf:resource="http://example.org/meddevice#UserNotice"/>
+        <correctiveActionFor rdf:resource="http://example.org/meddevice#INC_017"/>
+        <actionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-09-25</actionDate>
+        <closureDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-12-31</closureDate>
+        <countriesAffected>EU-wide</countriesAffected>
+        <description>Updated IFU regarding post-operative infection prophylaxis protocol. Extended topical antibiotic course (14 days) mandatory post-insertion. Healthcare professionals notified via direct mail and implanting centre visits.</description>
+        <devicesAffected>1100</devicesAffected>
+        <eudamedFscaRef>EU-FSCA-2024-000014</eudamedFscaRef>
+        <fscaId>FSCA-014</fscaId>
+        <scope>All Iluvien intravitreal implants</scope>
+        <status>Closed</status>
+        <rdfs:comment xml:lang="en">Updated IFU regarding post-operative infection prophylaxis protocol. Extended topical antibiotic course (14 days) mandatory post-insertion. Healthcare professionals notified via direct mail and implanting centre visits.</rdfs:comment>
+        <rdfs:label xml:lang="en">FSCA-014 UserNotice</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#FSCA_015 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#FSCA_015">
+        <rdf:type rdf:resource="http://example.org/meddevice#InSituCorrection"/>
+        <correctiveActionFor rdf:resource="http://example.org/meddevice#INC_018"/>
+        <actionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-10-01</actionDate>
+        <countriesAffected>EU-wide</countriesAffected>
+        <description>Security patch 3.0.1 mandatory deployment disabling unrestricted web interface access. Network segmentation guidance issued to hospital IT departments. Penetration test report provided to competent authorities.</description>
+        <devicesAffected>890</devicesAffected>
+        <eudamedFscaRef>EU-FSCA-2024-000015</eudamedFscaRef>
+        <fscaId>FSCA-015</fscaId>
+        <scope>All 5008S hemodialysis machines with network connectivity module v2.x</scope>
+        <status>Open</status>
+        <rdfs:comment xml:lang="en">Security patch 3.0.1 mandatory deployment disabling unrestricted web interface access. Network segmentation guidance issued to hospital IT departments. Penetration test report provided to competent authorities.</rdfs:comment>
+        <rdfs:label xml:lang="en">FSCA-015 InSituCorrection</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#France -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#France">
+        <rdf:type rdf:resource="http://example.org/meddevice#Country"/>
+        <rdfs:comment xml:lang="en">Country individual</rdfs:comment>
+        <rdfs:label xml:lang="en">France</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#Germany -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#Germany">
+        <rdf:type rdf:resource="http://example.org/meddevice#Country"/>
+        <rdfs:label xml:lang="en">Germany</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#High -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#High">
+        <rdf:type rdf:resource="http://example.org/meddevice#ProbabilityLevel"/>
+        <rdfs:comment xml:lang="en">Probability level</rdfs:comment>
+        <rdfs:label xml:lang="en">High</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#INC_001 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#INC_001">
+        <rdf:type rdf:resource="http://example.org/meddevice#SeriousIncident"/>
+        <associatedWithRisk rdf:resource="http://example.org/meddevice#RSK_003"/>
+        <hasCorrectiveAction rdf:resource="http://example.org/meddevice#FSCA_001"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Germany"/>
+        <reportedBy rdf:resource="http://example.org/meddevice#MAN_001"/>
+        <reportedForDevice rdf:resource="http://example.org/meddevice#DEV_001"/>
+        <correctiveActionTaken rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</correctiveActionTaken>
+        <description>Patient implanted with HeartMate 3 LVAD developed ischemic stroke 6 months post-implant. Device thrombus confirmed by echocardiography.</description>
+        <detectionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-01-10</detectionDate>
+        <eudamedIncidentRef>EU-INC-2024-000001</eudamedIncidentRef>
+        <eventDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-01-08</eventDate>
+        <incidentId>INC-001</incidentId>
+        <outcome>Serious patient injury - embolic stroke</outcome>
+        <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">58</patientAge>
+        <patientSex>Male</patientSex>
+        <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-01-15</reportDate>
+        <rdfs:comment xml:lang="en">Patient implanted with HeartMate 3 LVAD developed ischemic stroke 6 months post-implant. Device thrombus confirmed by echocardiography.</rdfs:comment>
+        <rdfs:label xml:lang="en">INC-001 Serious patient injury - embolic stroke</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#INC_002 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#INC_002">
+        <rdf:type rdf:resource="http://example.org/meddevice#SeriousIncident"/>
+        <associatedWithRisk rdf:resource="http://example.org/meddevice#RSK_009"/>
+        <hasCorrectiveAction rdf:resource="http://example.org/meddevice#FSCA_002"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#France"/>
+        <reportedBy rdf:resource="http://example.org/meddevice#MAN_001"/>
+        <reportedForDevice rdf:resource="http://example.org/meddevice#DEV_002"/>
+        <correctiveActionTaken rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</correctiveActionTaken>
+        <description>Micra AV pacemaker reached elective replacement indicator 14 months earlier than expected longevity specification.</description>
+        <detectionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-02-01</detectionDate>
+        <eudamedIncidentRef>EU-INC-2024-000002</eudamedIncidentRef>
+        <eventDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-01-29</eventDate>
+        <incidentId>INC-002</incidentId>
+        <outcome>Device malfunction - premature battery depletion</outcome>
+        <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">72</patientAge>
+        <patientSex>Female</patientSex>
+        <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-02-03</reportDate>
+        <rdfs:comment xml:lang="en">Micra AV pacemaker reached elective replacement indicator 14 months earlier than expected longevity specification.</rdfs:comment>
+        <rdfs:label xml:lang="en">INC-002 Device malfunction - premature battery depletion</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#INC_003 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#INC_003">
+        <rdf:type rdf:resource="http://example.org/meddevice#SeriousIncident"/>
+        <associatedWithRisk rdf:resource="http://example.org/meddevice#RSK_005"/>
+        <hasCorrectiveAction rdf:resource="http://example.org/meddevice#FSCA_003"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Italy"/>
+        <reportedBy rdf:resource="http://example.org/meddevice#MAN_002"/>
+        <reportedForDevice rdf:resource="http://example.org/meddevice#DEV_003"/>
+        <correctiveActionTaken rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</correctiveActionTaken>
+        <description>Portico valve showed paravalvular leak grade III due to partial migration 2 weeks post-TAVI procedure.</description>
+        <detectionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-02-18</detectionDate>
+        <eudamedIncidentRef>EU-INC-2024-000003</eudamedIncidentRef>
+        <eventDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-02-15</eventDate>
+        <incidentId>INC-003</incidentId>
+        <outcome>Surgical intervention required - valve re-anchoring</outcome>
+        <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">67</patientAge>
+        <patientSex>Male</patientSex>
+        <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-02-20</reportDate>
+        <rdfs:comment xml:lang="en">Portico valve showed paravalvular leak grade III due to partial migration 2 weeks post-TAVI procedure.</rdfs:comment>
+        <rdfs:label xml:lang="en">INC-003 Surgical intervention required - valve re-anchoring</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#INC_004 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#INC_004">
+        <rdf:type rdf:resource="http://example.org/meddevice#SeriousIncident"/>
+        <associatedWithRisk rdf:resource="http://example.org/meddevice#RSK_002"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Spain"/>
+        <reportedBy rdf:resource="http://example.org/meddevice#MAN_006"/>
+        <reportedForDevice rdf:resource="http://example.org/meddevice#DEV_004"/>
+        <correctiveActionTaken rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</correctiveActionTaken>
+        <description>SYNERGY stent fracture detected on angiography 18 months post-implant causing in-stent restenosis.</description>
+        <detectionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-03-03</detectionDate>
+        <eudamedIncidentRef>EU-INC-2024-000004</eudamedIncidentRef>
+        <eventDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-02-28</eventDate>
+        <incidentId>INC-004</incidentId>
+        <outcome>Device malfunction - stent fracture</outcome>
+        <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">55</patientAge>
+        <patientSex>Female</patientSex>
+        <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-03-05</reportDate>
+        <rdfs:comment xml:lang="en">SYNERGY stent fracture detected on angiography 18 months post-implant causing in-stent restenosis.</rdfs:comment>
+        <rdfs:label xml:lang="en">INC-004 Device malfunction - stent fracture</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#INC_005 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#INC_005">
+        <rdf:type rdf:resource="http://example.org/meddevice#SeriousIncident"/>
+        <associatedWithRisk rdf:resource="http://example.org/meddevice#RSK_006"/>
+        <hasCorrectiveAction rdf:resource="http://example.org/meddevice#FSCA_004"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Netherlands"/>
+        <reportedBy rdf:resource="http://example.org/meddevice#MAN_006"/>
+        <reportedForDevice rdf:resource="http://example.org/meddevice#DEV_005"/>
+        <correctiveActionTaken rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</correctiveActionTaken>
+        <description>ACUITY X4 lead dislodgement to right ventricle requiring fluoroscopy-guided repositioning.</description>
+        <detectionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-03-16</detectionDate>
+        <eudamedIncidentRef>EU-INC-2024-000005</eudamedIncidentRef>
+        <eventDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-03-12</eventDate>
+        <incidentId>INC-005</incidentId>
+        <outcome>Surgical intervention required - lead extraction</outcome>
+        <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">63</patientAge>
+        <patientSex>Male</patientSex>
+        <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-03-18</reportDate>
+        <rdfs:comment xml:lang="en">ACUITY X4 lead dislodgement to right ventricle requiring fluoroscopy-guided repositioning.</rdfs:comment>
+        <rdfs:label xml:lang="en">INC-005 Surgical intervention required - lead extraction</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#INC_006 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#INC_006">
+        <rdf:type rdf:resource="http://example.org/meddevice#SeriousIncident"/>
+        <associatedWithRisk rdf:resource="http://example.org/meddevice#RSK_001"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Belgium"/>
+        <reportedBy rdf:resource="http://example.org/meddevice#MAN_003"/>
+        <reportedForDevice rdf:resource="http://example.org/meddevice#DEV_007"/>
+        <correctiveActionTaken rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</correctiveActionTaken>
+        <description>ACUSON Sequoia ultrasound system froze mid-examination. Emergency shutdown required; patient examination incomplete.</description>
+        <detectionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-04-01</detectionDate>
+        <eudamedIncidentRef>EU-INC-2024-000006</eudamedIncidentRef>
+        <eventDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-04-01</eventDate>
+        <incidentId>INC-006</incidentId>
+        <outcome>Device malfunction - complete system failure</outcome>
+        <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-04-02</reportDate>
+        <rdfs:comment xml:lang="en">ACUSON Sequoia ultrasound system froze mid-examination. Emergency shutdown required; patient examination incomplete.</rdfs:comment>
+        <rdfs:label xml:lang="en">INC-006 Device malfunction - complete system failure</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#INC_007 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#INC_007">
+        <rdf:type rdf:resource="http://example.org/meddevice#SeriousIncident"/>
+        <associatedWithRisk rdf:resource="http://example.org/meddevice#RSK_019"/>
+        <hasCorrectiveAction rdf:resource="http://example.org/meddevice#FSCA_005"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Sweden"/>
+        <reportedBy rdf:resource="http://example.org/meddevice#MAN_010"/>
+        <reportedForDevice rdf:resource="http://example.org/meddevice#DEV_009"/>
+        <correctiveActionTaken rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</correctiveActionTaken>
+        <description>Persona knee tibial insert showing accelerated polyethylene wear with metallosis confirmed at 3-year revision surgery.</description>
+        <detectionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-04-10</detectionDate>
+        <eudamedIncidentRef>EU-INC-2024-000007</eudamedIncidentRef>
+        <eventDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-03-01</eventDate>
+        <incidentId>INC-007</incidentId>
+        <outcome>Patient harm - adverse tissue reaction</outcome>
+        <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">70</patientAge>
+        <patientSex>Male</patientSex>
+        <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-04-14</reportDate>
+        <rdfs:comment xml:lang="en">Persona knee tibial insert showing accelerated polyethylene wear with metallosis confirmed at 3-year revision surgery.</rdfs:comment>
+        <rdfs:label xml:lang="en">INC-007 Patient harm - adverse tissue reaction</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#INC_008 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#INC_008">
+        <rdf:type rdf:resource="http://example.org/meddevice#SeriousIncident"/>
+        <associatedWithRisk rdf:resource="http://example.org/meddevice#RSK_020"/>
+        <hasCorrectiveAction rdf:resource="http://example.org/meddevice#FSCA_006"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Denmark"/>
+        <reportedBy rdf:resource="http://example.org/meddevice#MAN_007"/>
+        <reportedForDevice rdf:resource="http://example.org/meddevice#DEV_010"/>
+        <correctiveActionTaken rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</correctiveActionTaken>
+        <description>TRITON hip patient presented with elevated serum cobalt (18 ppb). Adverse local tissue reaction (ALTR) confirmed by MRI.</description>
+        <detectionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-04-25</detectionDate>
+        <eudamedIncidentRef>EU-INC-2024-000008</eudamedIncidentRef>
+        <eventDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-04-20</eventDate>
+        <incidentId>INC-008</incidentId>
+        <outcome>Patient harm - cobalt toxicity</outcome>
+        <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">65</patientAge>
+        <patientSex>Female</patientSex>
+        <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-04-28</reportDate>
+        <rdfs:comment xml:lang="en">TRITON hip patient presented with elevated serum cobalt (18 ppb). Adverse local tissue reaction (ALTR) confirmed by MRI.</rdfs:comment>
+        <rdfs:label xml:lang="en">INC-008 Patient harm - cobalt toxicity</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#INC_009 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#INC_009">
+        <rdf:type rdf:resource="http://example.org/meddevice#SeriousIncident"/>
+        <associatedWithRisk rdf:resource="http://example.org/meddevice#RSK_013"/>
+        <hasCorrectiveAction rdf:resource="http://example.org/meddevice#FSCA_007"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Poland"/>
+        <reportedBy rdf:resource="http://example.org/meddevice#MAN_008"/>
+        <reportedForDevice rdf:resource="http://example.org/meddevice#DEV_012"/>
+        <correctiveActionTaken rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</correctiveActionTaken>
+        <description>Viva CRT-D delivered inappropriate ICD therapy during MRI scan despite MRI-conditional programming. Patient experienced pain and syncope.</description>
+        <detectionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-05-04</detectionDate>
+        <eudamedIncidentRef>EU-INC-2024-000009</eudamedIncidentRef>
+        <eventDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-05-03</eventDate>
+        <incidentId>INC-009</incidentId>
+        <outcome>Inappropriate shock delivery</outcome>
+        <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">68</patientAge>
+        <patientSex>Male</patientSex>
+        <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-05-06</reportDate>
+        <rdfs:comment xml:lang="en">Viva CRT-D delivered inappropriate ICD therapy during MRI scan despite MRI-conditional programming. Patient experienced pain and syncope.</rdfs:comment>
+        <rdfs:label xml:lang="en">INC-009 Inappropriate shock delivery</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#INC_010 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#INC_010">
+        <rdf:type rdf:resource="http://example.org/meddevice#SeriousIncident"/>
+        <associatedWithRisk rdf:resource="http://example.org/meddevice#RSK_010"/>
+        <hasCorrectiveAction rdf:resource="http://example.org/meddevice#FSCA_008"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Germany"/>
+        <reportedBy rdf:resource="http://example.org/meddevice#MAN_012"/>
+        <reportedForDevice rdf:resource="http://example.org/meddevice#DEV_013"/>
+        <correctiveActionTaken rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</correctiveActionTaken>
+        <description>ATERA ventilator software version 2.1.3 delivered FiO2 6% lower than set value for patients in ARDS protocol. 3 patients affected.</description>
+        <detectionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-05-19</detectionDate>
+        <eudamedIncidentRef>EU-INC-2024-000010</eudamedIncidentRef>
+        <eventDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-05-19</eventDate>
+        <incidentId>INC-010</incidentId>
+        <outcome>Device malfunction - incorrect FiO2 delivery</outcome>
+        <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-05-20</reportDate>
+        <rdfs:comment xml:lang="en">ATERA ventilator software version 2.1.3 delivered FiO2 6% lower than set value for patients in ARDS protocol. 3 patients affected.</rdfs:comment>
+        <rdfs:label xml:lang="en">INC-010 Device malfunction - incorrect FiO2 delivery</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#INC_011 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#INC_011">
+        <rdf:type rdf:resource="http://example.org/meddevice#SeriousIncident"/>
+        <associatedWithRisk rdf:resource="http://example.org/meddevice#RSK_014"/>
+        <hasCorrectiveAction rdf:resource="http://example.org/meddevice#FSCA_009"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#France"/>
+        <reportedBy rdf:resource="http://example.org/meddevice#MAN_005"/>
+        <reportedForDevice rdf:resource="http://example.org/meddevice#DEV_016"/>
+        <correctiveActionTaken rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</correctiveActionTaken>
+        <description>cobas e 801 thyroid-stimulating hormone (TSH) assay reported false positive results (&gt;10 mIU/L) in 12 euthyroid patients due to biotin interference.</description>
+        <detectionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-06-01</detectionDate>
+        <eudamedIncidentRef>EU-INC-2024-000011</eudamedIncidentRef>
+        <eventDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-05-28</eventDate>
+        <incidentId>INC-011</incidentId>
+        <outcome>Diagnostic error - false positive TSH results</outcome>
+        <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-06-03</reportDate>
+        <rdfs:comment xml:lang="en">cobas e 801 thyroid-stimulating hormone (TSH) assay reported false positive results (&gt;10 mIU/L) in 12 euthyroid patients due to biotin interference.</rdfs:comment>
+        <rdfs:label xml:lang="en">INC-011 Diagnostic error - false positive TSH results</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#INC_012 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#INC_012">
+        <rdf:type rdf:resource="http://example.org/meddevice#SeriousIncident"/>
+        <associatedWithRisk rdf:resource="http://example.org/meddevice#RSK_015"/>
+        <hasCorrectiveAction rdf:resource="http://example.org/meddevice#FSCA_010"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Spain"/>
+        <reportedBy rdf:resource="http://example.org/meddevice#MAN_005"/>
+        <reportedForDevice rdf:resource="http://example.org/meddevice#DEV_017"/>
+        <correctiveActionTaken rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</correctiveActionTaken>
+        <description>cobas SARS-CoV-2 assay failed to detect Omicron BA.2.86 subvariant in 7 samples confirmed positive by sequencing. Lot-specific issue.</description>
+        <detectionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-06-13</detectionDate>
+        <eudamedIncidentRef>EU-INC-2024-000012</eudamedIncidentRef>
+        <eventDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-06-10</eventDate>
+        <incidentId>INC-012</incidentId>
+        <outcome>Diagnostic error - false negative SARS-CoV-2</outcome>
+        <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-06-15</reportDate>
+        <rdfs:comment xml:lang="en">cobas SARS-CoV-2 assay failed to detect Omicron BA.2.86 subvariant in 7 samples confirmed positive by sequencing. Lot-specific issue.</rdfs:comment>
+        <rdfs:label xml:lang="en">INC-012 Diagnostic error - false negative SARS-CoV-2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#INC_013 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#INC_013">
+        <rdf:type rdf:resource="http://example.org/meddevice#SeriousIncident"/>
+        <associatedWithRisk rdf:resource="http://example.org/meddevice#RSK_015"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Germany"/>
+        <reportedBy rdf:resource="http://example.org/meddevice#MAN_015"/>
+        <reportedForDevice rdf:resource="http://example.org/meddevice#DEV_018"/>
+        <correctiveActionTaken rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</correctiveActionTaken>
+        <description>VIDAS HIV DUO Ultra failed to detect HIV-1 group O infection in seroconversion panel. Patient missed early treatment window.</description>
+        <detectionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-06-29</detectionDate>
+        <eudamedIncidentRef>EU-INC-2024-000013</eudamedIncidentRef>
+        <eventDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-06-25</eventDate>
+        <incidentId>INC-013</incidentId>
+        <outcome>Diagnostic error - false negative HIV</outcome>
+        <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-07-01</reportDate>
+        <rdfs:comment xml:lang="en">VIDAS HIV DUO Ultra failed to detect HIV-1 group O infection in seroconversion panel. Patient missed early treatment window.</rdfs:comment>
+        <rdfs:label xml:lang="en">INC-013 Diagnostic error - false negative HIV</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#INC_014 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#INC_014">
+        <rdf:type rdf:resource="http://example.org/meddevice#SeriousIncident"/>
+        <associatedWithRisk rdf:resource="http://example.org/meddevice#RSK_014"/>
+        <hasCorrectiveAction rdf:resource="http://example.org/meddevice#FSCA_011"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Netherlands"/>
+        <reportedBy rdf:resource="http://example.org/meddevice#MAN_009"/>
+        <reportedForDevice rdf:resource="http://example.org/meddevice#DEV_021"/>
+        <correctiveActionTaken rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</correctiveActionTaken>
+        <description>OPTIGA CGM sensor reported glucose 3.8 mmol/L while laboratory reference showed 14.2 mmol/L. Patient delayed insulin administration.</description>
+        <detectionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-07-15</detectionDate>
+        <eudamedIncidentRef>EU-INC-2024-000014</eudamedIncidentRef>
+        <eventDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-07-10</eventDate>
+        <incidentId>INC-014</incidentId>
+        <outcome>Patient harm - hyperglycaemic event</outcome>
+        <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</patientAge>
+        <patientSex>Female</patientSex>
+        <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-07-18</reportDate>
+        <rdfs:comment xml:lang="en">OPTIGA CGM sensor reported glucose 3.8 mmol/L while laboratory reference showed 14.2 mmol/L. Patient delayed insulin administration.</rdfs:comment>
+        <rdfs:label xml:lang="en">INC-014 Patient harm - hyperglycaemic event</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#INC_015 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#INC_015">
+        <rdf:type rdf:resource="http://example.org/meddevice#SeriousIncident"/>
+        <associatedWithRisk rdf:resource="http://example.org/meddevice#RSK_010"/>
+        <hasCorrectiveAction rdf:resource="http://example.org/meddevice#FSCA_012"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Italy"/>
+        <reportedBy rdf:resource="http://example.org/meddevice#MAN_002"/>
+        <reportedForDevice rdf:resource="http://example.org/meddevice#DEV_024"/>
+        <correctiveActionTaken rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</correctiveActionTaken>
+        <description>Plum 360 infusion pump delivered 10x heparin dose due to software decimal point error in drug library version 4.2.1.</description>
+        <detectionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-04</detectionDate>
+        <eudamedIncidentRef>EU-INC-2024-000015</eudamedIncidentRef>
+        <eventDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-04</eventDate>
+        <incidentId>INC-015</incidentId>
+        <outcome>Patient harm - drug overdose</outcome>
+        <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">81</patientAge>
+        <patientSex>Female</patientSex>
+        <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-05</reportDate>
+        <rdfs:comment xml:lang="en">Plum 360 infusion pump delivered 10x heparin dose due to software decimal point error in drug library version 4.2.1.</rdfs:comment>
+        <rdfs:label xml:lang="en">INC-015 Patient harm - drug overdose</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#INC_016 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#INC_016">
+        <rdf:type rdf:resource="http://example.org/meddevice#SeriousIncident"/>
+        <associatedWithRisk rdf:resource="http://example.org/meddevice#RSK_004"/>
+        <hasCorrectiveAction rdf:resource="http://example.org/meddevice#FSCA_013"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#United_Kingdom"/>
+        <reportedBy rdf:resource="http://example.org/meddevice#MAN_001"/>
+        <reportedForDevice rdf:resource="http://example.org/meddevice#DEV_001"/>
+        <correctiveActionTaken rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</correctiveActionTaken>
+        <description>HeartMate 3 patient developed severe haemolysis (LDH &gt;2000 U/L) associated with outflow graft kinking confirmed by CT.</description>
+        <detectionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-18</detectionDate>
+        <eudamedIncidentRef>EU-INC-2024-000016</eudamedIncidentRef>
+        <eventDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-15</eventDate>
+        <incidentId>INC-016</incidentId>
+        <outcome>Patient harm - haemolytic anaemia</outcome>
+        <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">52</patientAge>
+        <patientSex>Male</patientSex>
+        <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-20</reportDate>
+        <rdfs:comment xml:lang="en">HeartMate 3 patient developed severe haemolysis (LDH &gt;2000 U/L) associated with outflow graft kinking confirmed by CT.</rdfs:comment>
+        <rdfs:label xml:lang="en">INC-016 Patient harm - haemolytic anaemia</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#INC_017 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#INC_017">
+        <rdf:type rdf:resource="http://example.org/meddevice#SeriousIncident"/>
+        <associatedWithRisk rdf:resource="http://example.org/meddevice#RSK_007"/>
+        <hasCorrectiveAction rdf:resource="http://example.org/meddevice#FSCA_014"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#France"/>
+        <reportedBy rdf:resource="http://example.org/meddevice#MAN_011"/>
+        <reportedForDevice rdf:resource="http://example.org/meddevice#DEV_011"/>
+        <correctiveActionTaken rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</correctiveActionTaken>
+        <description>Iluvien implant required surgical removal due to device-related endophthalmitis confirmed by vitreous culture.</description>
+        <detectionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-30</detectionDate>
+        <eudamedIncidentRef>EU-INC-2024-000017</eudamedIncidentRef>
+        <eventDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-08-25</eventDate>
+        <incidentId>INC-017</incidentId>
+        <outcome>Surgical intervention - implant removal</outcome>
+        <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">54</patientAge>
+        <patientSex>Female</patientSex>
+        <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-09-02</reportDate>
+        <rdfs:comment xml:lang="en">Iluvien implant required surgical removal due to device-related endophthalmitis confirmed by vitreous culture.</rdfs:comment>
+        <rdfs:label xml:lang="en">INC-017 Surgical intervention - implant removal</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#INC_018 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#INC_018">
+        <rdf:type rdf:resource="http://example.org/meddevice#SeriousIncident"/>
+        <associatedWithRisk rdf:resource="http://example.org/meddevice#RSK_018"/>
+        <hasCorrectiveAction rdf:resource="http://example.org/meddevice#FSCA_015"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Germany"/>
+        <reportedBy rdf:resource="http://example.org/meddevice#MAN_013"/>
+        <reportedForDevice rdf:resource="http://example.org/meddevice#DEV_015"/>
+        <correctiveActionTaken rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</correctiveActionTaken>
+        <description>5008S hemodialysis machine web interface exposed to hospital internal network. Unauthorised session accessed alarm configuration.</description>
+        <detectionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-09-14</detectionDate>
+        <eudamedIncidentRef>EU-INC-2024-000018</eudamedIncidentRef>
+        <eventDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-09-12</eventDate>
+        <incidentId>INC-018</incidentId>
+        <outcome>Cybersecurity incident - unauthorised access</outcome>
+        <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-09-15</reportDate>
+        <rdfs:comment xml:lang="en">5008S hemodialysis machine web interface exposed to hospital internal network. Unauthorised session accessed alarm configuration.</rdfs:comment>
+        <rdfs:label xml:lang="en">INC-018 Cybersecurity incident - unauthorised access</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#INC_019 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#INC_019">
+        <rdf:type rdf:resource="http://example.org/meddevice#NearMissIncident"/>
+        <associatedWithRisk rdf:resource="http://example.org/meddevice#RSK_001"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Sweden"/>
+        <reportedBy rdf:resource="http://example.org/meddevice#MAN_008"/>
+        <reportedForDevice rdf:resource="http://example.org/meddevice#DEV_023"/>
+        <correctiveActionTaken rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</correctiveActionTaken>
+        <description>Tivoli II cochlear implant failed to respond to initial activation programming. Sound processor replacement resolved the issue.</description>
+        <detectionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-09-30</detectionDate>
+        <eudamedIncidentRef>EU-INC-2024-000019</eudamedIncidentRef>
+        <eventDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-09-28</eventDate>
+        <incidentId>INC-019</incidentId>
+        <outcome>Near-miss - device not activated post-surgery</outcome>
+        <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">71</patientAge>
+        <patientSex>Male</patientSex>
+        <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-10-01</reportDate>
+        <rdfs:comment xml:lang="en">Tivoli II cochlear implant failed to respond to initial activation programming. Sound processor replacement resolved the issue.</rdfs:comment>
+        <rdfs:label xml:lang="en">INC-019 Near-miss - device not activated post-surgery</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#INC_020 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#INC_020">
+        <rdf:type rdf:resource="http://example.org/meddevice#SeriousIncident"/>
+        <associatedWithRisk rdf:resource="http://example.org/meddevice#RSK_011"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Belgium"/>
+        <reportedBy rdf:resource="http://example.org/meddevice#MAN_003"/>
+        <reportedForDevice rdf:resource="http://example.org/meddevice#DEV_008"/>
+        <correctiveActionTaken rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</correctiveActionTaken>
+        <description>MAGNETOM Vida MRI caused localised skin burn (1st degree) at anterior electrode lead in patient with DBS system not declared prior to scan.</description>
+        <detectionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-10-12</detectionDate>
+        <eudamedIncidentRef>EU-INC-2024-000020</eudamedIncidentRef>
+        <eventDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-10-10</eventDate>
+        <incidentId>INC-020</incidentId>
+        <outcome>Patient harm - SAR heating injury</outcome>
+        <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">38</patientAge>
+        <patientSex>Female</patientSex>
+        <reportDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-10-14</reportDate>
+        <rdfs:comment xml:lang="en">MAGNETOM Vida MRI caused localised skin burn (1st degree) at anterior electrode lead in patient with DBS system not declared prior to scan.</rdfs:comment>
+        <rdfs:label xml:lang="en">INC-020 Patient harm - SAR heating injury</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#IVDR -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#IVDR">
+        <rdf:type rdf:resource="http://example.org/meddevice#RegulatoryFramework"/>
+        <rdfs:comment xml:lang="en">Regulatory framework</rdfs:comment>
+        <rdfs:label xml:lang="en">IVDR</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#Ireland -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#Ireland">
+        <rdf:type rdf:resource="http://example.org/meddevice#Country"/>
+        <rdfs:comment xml:lang="en">Country individual</rdfs:comment>
+        <rdfs:label xml:lang="en">Ireland</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#Italy -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#Italy">
+        <rdf:type rdf:resource="http://example.org/meddevice#Country"/>
+        <rdfs:comment xml:lang="en">Country individual</rdfs:comment>
+        <rdfs:label xml:lang="en">Italy</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#Low -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#Low">
+        <rdf:type rdf:resource="http://example.org/meddevice#ProbabilityLevel"/>
+        <rdfs:comment xml:lang="en">Probability level</rdfs:comment>
+        <rdfs:label xml:lang="en">Low</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#MAN_001 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#MAN_001">
+        <rdf:type rdf:resource="http://example.org/meddevice#Manufacturer"/>
+        <authorizedBy rdf:resource="http://example.org/meddevice#Authority_Health_Products_Regulatory_Authority_HPRA"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Ireland"/>
+        <authorizationNumber>IE/2017/001234</authorizationNumber>
+        <contactEmail>regulatory@medtronic.com</contactEmail>
+        <description>Medtronic plc</description>
+        <eudamedSrn>SRN-IE-MED-0001</eudamedSrn>
+        <manufacturerId>MAN-001</manufacturerId>
+        <rdfs:comment xml:lang="en">Manufacturer instance</rdfs:comment>
+        <rdfs:label xml:lang="en">Medtronic plc</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#MAN_002 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#MAN_002">
+        <rdf:type rdf:resource="http://example.org/meddevice#Manufacturer"/>
+        <authorizedBy rdf:resource="http://example.org/meddevice#Authority_Bundesinstitut_f_r_Arzneimittel_und_Medizinprodukte_BfArM"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Germany"/>
+        <authorizationNumber>DE/2017/005678</authorizationNumber>
+        <contactEmail>regulatory@abbott.com</contactEmail>
+        <description>Abbott Medical Devices</description>
+        <eudamedSrn>SRN-DE-MED-0002</eudamedSrn>
+        <manufacturerId>MAN-002</manufacturerId>
+        <rdfs:comment xml:lang="en">Manufacturer instance</rdfs:comment>
+        <rdfs:label xml:lang="en">Abbott Medical Devices</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#MAN_003 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#MAN_003">
+        <rdf:type rdf:resource="http://example.org/meddevice#Manufacturer"/>
+        <authorizedBy rdf:resource="http://example.org/meddevice#Authority_Bundesinstitut_f_r_Arzneimittel_und_Medizinprodukte_BfArM"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Germany"/>
+        <authorizationNumber>DE/2017/009012</authorizationNumber>
+        <contactEmail>regulatory@siemens-healthineers.com</contactEmail>
+        <description>Siemens Healthineers AG</description>
+        <eudamedSrn>SRN-DE-MED-0003</eudamedSrn>
+        <manufacturerId>MAN-003</manufacturerId>
+        <rdfs:comment xml:lang="en">Manufacturer instance</rdfs:comment>
+        <rdfs:label xml:lang="en">Siemens Healthineers AG</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#MAN_004 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#MAN_004">
+        <rdf:type rdf:resource="http://example.org/meddevice#Manufacturer"/>
+        <authorizedBy rdf:resource="http://example.org/meddevice#Authority_Rijksinstituut_voor_Volksgezondheid_en_Milieu_RIVM"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Netherlands"/>
+        <authorizationNumber>NL/2017/003456</authorizationNumber>
+        <contactEmail>regulatory@philips.com</contactEmail>
+        <description>Philips Medical Systems</description>
+        <eudamedSrn>SRN-NL-MED-0004</eudamedSrn>
+        <manufacturerId>MAN-004</manufacturerId>
+        <rdfs:comment xml:lang="en">Manufacturer instance</rdfs:comment>
+        <rdfs:label xml:lang="en">Philips Medical Systems</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#MAN_005 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#MAN_005">
+        <rdf:type rdf:resource="http://example.org/meddevice#Manufacturer"/>
+        <authorizedBy rdf:resource="http://example.org/meddevice#Authority_Bundesinstitut_f_r_Arzneimittel_und_Medizinprodukte_BfArM"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Germany"/>
+        <authorizationNumber>DE/2017/007890</authorizationNumber>
+        <contactEmail>regulatory@roche.com</contactEmail>
+        <description>Roche Diagnostics GmbH</description>
+        <eudamedSrn>SRN-DE-MED-0005</eudamedSrn>
+        <manufacturerId>MAN-005</manufacturerId>
+        <rdfs:comment xml:lang="en">Manufacturer instance</rdfs:comment>
+        <rdfs:label xml:lang="en">Roche Diagnostics GmbH</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#MAN_006 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#MAN_006">
+        <rdf:type rdf:resource="http://example.org/meddevice#Manufacturer"/>
+        <authorizedBy rdf:resource="http://example.org/meddevice#Authority_Health_Products_Regulatory_Authority_HPRA"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Ireland"/>
+        <authorizationNumber>IE/2017/002345</authorizationNumber>
+        <contactEmail>regulatory@bsci.com</contactEmail>
+        <description>Boston Scientific Corporation</description>
+        <eudamedSrn>SRN-IE-MED-0006</eudamedSrn>
+        <manufacturerId>MAN-006</manufacturerId>
+        <rdfs:comment xml:lang="en">Manufacturer instance</rdfs:comment>
+        <rdfs:label xml:lang="en">Boston Scientific Corporation</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#MAN_007 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#MAN_007">
+        <rdf:type rdf:resource="http://example.org/meddevice#Manufacturer"/>
+        <authorizedBy rdf:resource="http://example.org/meddevice#Authority_Rijksinstituut_voor_Volksgezondheid_en_Milieu_RIVM"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Netherlands"/>
+        <authorizationNumber>NL/2017/006789</authorizationNumber>
+        <contactEmail>regulatory@stryker.com</contactEmail>
+        <description>Stryker Corporation</description>
+        <eudamedSrn>SRN-NL-MED-0007</eudamedSrn>
+        <manufacturerId>MAN-007</manufacturerId>
+        <rdfs:comment xml:lang="en">Manufacturer instance</rdfs:comment>
+        <rdfs:label xml:lang="en">Stryker Corporation</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#MAN_008 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#MAN_008">
+        <rdf:type rdf:resource="http://example.org/meddevice#Manufacturer"/>
+        <authorizedBy rdf:resource="http://example.org/meddevice#Authority_Bundesinstitut_f_r_Arzneimittel_und_Medizinprodukte_BfArM"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Germany"/>
+        <authorizationNumber>DE/2017/004567</authorizationNumber>
+        <contactEmail>regulatory@biotronik.com</contactEmail>
+        <description>Biotronik SE &amp; Co. KG</description>
+        <eudamedSrn>SRN-DE-MED-0008</eudamedSrn>
+        <manufacturerId>MAN-008</manufacturerId>
+        <rdfs:comment xml:lang="en">Manufacturer instance</rdfs:comment>
+        <rdfs:label xml:lang="en">Biotronik SE &amp; Co. KG</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#MAN_009 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#MAN_009">
+        <rdf:type rdf:resource="http://example.org/meddevice#Manufacturer"/>
+        <authorizedBy rdf:resource="http://example.org/meddevice#Authority_L_kemedelsverket_MPA"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Sweden"/>
+        <authorizationNumber>SE/2017/008901</authorizationNumber>
+        <contactEmail>regulatory@gehealthcare.com</contactEmail>
+        <description>GE HealthCare Technologies</description>
+        <eudamedSrn>SRN-SE-MED-0009</eudamedSrn>
+        <manufacturerId>MAN-009</manufacturerId>
+        <rdfs:comment xml:lang="en">Manufacturer instance</rdfs:comment>
+        <rdfs:label xml:lang="en">GE HealthCare Technologies</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#MAN_010 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#MAN_010">
+        <rdf:type rdf:resource="http://example.org/meddevice#Manufacturer"/>
+        <authorizedBy rdf:resource="http://example.org/meddevice#Authority_Swissmedic"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Switzerland"/>
+        <authorizationNumber>CH/2017/001122</authorizationNumber>
+        <contactEmail>regulatory@zimmerbiomet.com</contactEmail>
+        <description>Zimmer Biomet Holdings</description>
+        <eudamedSrn>SRN-CH-MED-0010</eudamedSrn>
+        <manufacturerId>MAN-010</manufacturerId>
+        <rdfs:comment xml:lang="en">Manufacturer instance</rdfs:comment>
+        <rdfs:label xml:lang="en">Zimmer Biomet Holdings</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#MAN_011 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#MAN_011">
+        <rdf:type rdf:resource="http://example.org/meddevice#Manufacturer"/>
+        <authorizedBy rdf:resource="http://example.org/meddevice#Authority_Medicines_and_Healthcare_products_Regulatory_Agency_MHRA"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#United_Kingdom"/>
+        <authorizationNumber>UK/2017/003344</authorizationNumber>
+        <contactEmail>regulatory@livanova.com</contactEmail>
+        <description>LivaNova PLC</description>
+        <eudamedSrn>SRN-UK-MED-0011</eudamedSrn>
+        <manufacturerId>MAN-011</manufacturerId>
+        <rdfs:comment xml:lang="en">Manufacturer instance</rdfs:comment>
+        <rdfs:label xml:lang="en">LivaNova PLC</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#MAN_012 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#MAN_012">
+        <rdf:type rdf:resource="http://example.org/meddevice#Manufacturer"/>
+        <authorizedBy rdf:resource="http://example.org/meddevice#Authority_Bundesinstitut_f_r_Arzneimittel_und_Medizinprodukte_BfArM"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Germany"/>
+        <authorizationNumber>DE/2017/005566</authorizationNumber>
+        <contactEmail>regulatory@draeger.com</contactEmail>
+        <description>Drägerwerk AG &amp; Co. KGaA</description>
+        <eudamedSrn>SRN-DE-MED-0012</eudamedSrn>
+        <manufacturerId>MAN-012</manufacturerId>
+        <rdfs:comment xml:lang="en">Manufacturer instance</rdfs:comment>
+        <rdfs:label xml:lang="en">Drägerwerk AG &amp; Co. KGaA</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#MAN_013 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#MAN_013">
+        <rdf:type rdf:resource="http://example.org/meddevice#Manufacturer"/>
+        <authorizedBy rdf:resource="http://example.org/meddevice#Authority_Agence_nationale_de_s_curit_du_m_dicament_ANSM"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#France"/>
+        <authorizationNumber>FR/2017/007788</authorizationNumber>
+        <contactEmail>regulatory@nipro.com</contactEmail>
+        <description>Nipro Corporation</description>
+        <eudamedSrn>SRN-FR-MED-0013</eudamedSrn>
+        <manufacturerId>MAN-013</manufacturerId>
+        <rdfs:comment xml:lang="en">Manufacturer instance</rdfs:comment>
+        <rdfs:label xml:lang="en">Nipro Corporation</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#MAN_014 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#MAN_014">
+        <rdf:type rdf:resource="http://example.org/meddevice#Manufacturer"/>
+        <authorizedBy rdf:resource="http://example.org/meddevice#Authority_Agence_f_d_rale_des_m_dicaments_et_des_produits_de_sant_AFMP"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#Belgium"/>
+        <authorizationNumber>BE/2017/009900</authorizationNumber>
+        <contactEmail>regulatory@hologic.com</contactEmail>
+        <description>Hologic Inc.</description>
+        <eudamedSrn>SRN-BE-MED-0014</eudamedSrn>
+        <manufacturerId>MAN-014</manufacturerId>
+        <rdfs:comment xml:lang="en">Manufacturer instance</rdfs:comment>
+        <rdfs:label xml:lang="en">Hologic Inc.</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#MAN_015 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#MAN_015">
+        <rdf:type rdf:resource="http://example.org/meddevice#Manufacturer"/>
+        <authorizedBy rdf:resource="http://example.org/meddevice#Authority_Agence_nationale_de_s_curit_du_m_dicament_ANSM"/>
+        <locatedInCountry rdf:resource="http://example.org/meddevice#France"/>
+        <authorizationNumber>FR/2017/002211</authorizationNumber>
+        <contactEmail>regulatory@biomerieux.com</contactEmail>
+        <description>bioMérieux SA</description>
+        <eudamedSrn>SRN-FR-MED-0015</eudamedSrn>
+        <manufacturerId>MAN-015</manufacturerId>
+        <rdfs:comment xml:lang="en">Manufacturer instance</rdfs:comment>
+        <rdfs:label xml:lang="en">bioMérieux SA</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#MDR -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#MDR">
+        <rdf:type rdf:resource="http://example.org/meddevice#RegulatoryFramework"/>
+        <rdfs:comment xml:lang="en">Regulatory framework</rdfs:comment>
+        <rdfs:label xml:lang="en">MDR</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#Medium -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#Medium">
+        <rdf:type rdf:resource="http://example.org/meddevice#ProbabilityLevel"/>
+        <rdfs:comment xml:lang="en">Probability level</rdfs:comment>
+        <rdfs:label xml:lang="en">Medium</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#Moderate -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#Moderate">
+        <rdf:type rdf:resource="http://example.org/meddevice#SeverityLevel"/>
+        <rdfs:comment xml:lang="en">Severity level</rdfs:comment>
+        <rdfs:label xml:lang="en">Moderate</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#Netherlands -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#Netherlands">
+        <rdf:type rdf:resource="http://example.org/meddevice#Country"/>
+        <rdfs:comment xml:lang="en">Country individual</rdfs:comment>
+        <rdfs:label xml:lang="en">Netherlands</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#Poland -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#Poland">
+        <rdf:type rdf:resource="http://example.org/meddevice#Country"/>
+        <rdfs:comment xml:lang="en">Country individual</rdfs:comment>
+        <rdfs:label xml:lang="en">Poland</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#RSK_001 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#RSK_001">
+        <rdf:type rdf:resource="http://example.org/meddevice#MalfunctionRisk"/>
+        <hasProbability rdf:resource="http://example.org/meddevice#Low"/>
+        <hasSeverity rdf:resource="http://example.org/meddevice#Critical"/>
+        <affectedDeviceTypeName>ActiveDevice</affectedDeviceTypeName>
+        <description>Complete loss of electrical function leading to device shutdown</description>
+        <imdrfCode>A0101</imdrfCode>
+        <riskId>RSK-001</riskId>
+        <riskName>Device failure - electrical</riskName>
+        <rdfs:comment xml:lang="en">Complete loss of electrical function leading to device shutdown</rdfs:comment>
+        <rdfs:label xml:lang="en">Device failure - electrical</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#RSK_002 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#RSK_002">
+        <rdf:type rdf:resource="http://example.org/meddevice#MalfunctionRisk"/>
+        <hasProbability rdf:resource="http://example.org/meddevice#Medium"/>
+        <hasSeverity rdf:resource="http://example.org/meddevice#Critical"/>
+        <affectedDeviceTypeName>ImplantableDevice</affectedDeviceTypeName>
+        <description>Structural failure of mechanical components under physiological load</description>
+        <imdrfCode>A0102</imdrfCode>
+        <riskId>RSK-002</riskId>
+        <riskName>Device failure - mechanical</riskName>
+        <rdfs:comment xml:lang="en">Structural failure of mechanical components under physiological load</rdfs:comment>
+        <rdfs:label xml:lang="en">Device failure - mechanical</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#RSK_003 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#RSK_003">
+        <rdf:type rdf:resource="http://example.org/meddevice#InjuryRisk"/>
+        <hasProbability rdf:resource="http://example.org/meddevice#Low"/>
+        <hasSeverity rdf:resource="http://example.org/meddevice#Critical"/>
+        <affectedDeviceTypeName>ImplantableActiveDevice</affectedDeviceTypeName>
+        <description>Thrombus formation on device surface causing embolic events</description>
+        <imdrfCode>A0201</imdrfCode>
+        <riskId>RSK-003</riskId>
+        <riskName>Thrombosis - device-related</riskName>
+        <rdfs:comment xml:lang="en">Thrombus formation on device surface causing embolic events</rdfs:comment>
+        <rdfs:label xml:lang="en">Thrombosis - device-related</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#RSK_004 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#RSK_004">
+        <rdf:type rdf:resource="http://example.org/meddevice#InjuryRisk"/>
+        <hasProbability rdf:resource="http://example.org/meddevice#Low"/>
+        <hasSeverity rdf:resource="http://example.org/meddevice#Serious"/>
+        <affectedDeviceTypeName>ActiveImplant</affectedDeviceTypeName>
+        <description>Mechanical destruction of red blood cells by pump mechanism</description>
+        <imdrfCode>A0202</imdrfCode>
+        <riskId>RSK-004</riskId>
+        <riskName>Hemolysis - pump-induced</riskName>
+        <rdfs:comment xml:lang="en">Mechanical destruction of red blood cells by pump mechanism</rdfs:comment>
+        <rdfs:label xml:lang="en">Hemolysis - pump-induced</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#RSK_005 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#RSK_005">
+        <rdf:type rdf:resource="http://example.org/meddevice#MalfunctionRisk"/>
+        <hasProbability rdf:resource="http://example.org/meddevice#Low"/>
+        <hasSeverity rdf:resource="http://example.org/meddevice#Serious"/>
+        <affectedDeviceTypeName>ImplantableDevice</affectedDeviceTypeName>
+        <description>Unintended displacement of implant from intended anatomical position</description>
+        <imdrfCode>A0301</imdrfCode>
+        <riskId>RSK-005</riskId>
+        <riskName>Device migration - implant</riskName>
+        <rdfs:comment xml:lang="en">Unintended displacement of implant from intended anatomical position</rdfs:comment>
+        <rdfs:label xml:lang="en">Device migration - implant</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#RSK_006 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#RSK_006">
+        <rdf:type rdf:resource="http://example.org/meddevice#MalfunctionRisk"/>
+        <hasProbability rdf:resource="http://example.org/meddevice#Medium"/>
+        <hasSeverity rdf:resource="http://example.org/meddevice#Serious"/>
+        <affectedDeviceTypeName>ActiveImplant</affectedDeviceTypeName>
+        <description>Cardiac lead displacement requiring repositioning or replacement</description>
+        <imdrfCode>A0302</imdrfCode>
+        <riskId>RSK-006</riskId>
+        <riskName>Lead dislodgement</riskName>
+        <rdfs:comment xml:lang="en">Cardiac lead displacement requiring repositioning or replacement</rdfs:comment>
+        <rdfs:label xml:lang="en">Lead dislodgement</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#RSK_007 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#RSK_007">
+        <rdf:type rdf:resource="http://example.org/meddevice#InfectionRisk"/>
+        <hasProbability rdf:resource="http://example.org/meddevice#Medium"/>
+        <hasSeverity rdf:resource="http://example.org/meddevice#Serious"/>
+        <affectedDeviceTypeName>ImplantableDevice</affectedDeviceTypeName>
+        <description>Device-related infection at implantation site or systemic sepsis</description>
+        <imdrfCode>A0401</imdrfCode>
+        <riskId>RSK-007</riskId>
+        <riskName>Infection - device-related</riskName>
+        <rdfs:comment xml:lang="en">Device-related infection at implantation site or systemic sepsis</rdfs:comment>
+        <rdfs:label xml:lang="en">Infection - device-related</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#RSK_008 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#RSK_008">
+        <rdf:type rdf:resource="http://example.org/meddevice#InfectionRisk"/>
+        <hasProbability rdf:resource="http://example.org/meddevice#High"/>
+        <hasSeverity rdf:resource="http://example.org/meddevice#Moderate"/>
+        <affectedDeviceTypeName>ImplantableDevice</affectedDeviceTypeName>
+        <description>Bacterial biofilm accumulation on implant surface resistant to antibiotics</description>
+        <imdrfCode>A0402</imdrfCode>
+        <riskId>RSK-008</riskId>
+        <riskName>Biofilm formation</riskName>
+        <rdfs:comment xml:lang="en">Bacterial biofilm accumulation on implant surface resistant to antibiotics</rdfs:comment>
+        <rdfs:label xml:lang="en">Biofilm formation</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#RSK_009 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#RSK_009">
+        <rdf:type rdf:resource="http://example.org/meddevice#MalfunctionRisk"/>
+        <hasProbability rdf:resource="http://example.org/meddevice#Low"/>
+        <hasSeverity rdf:resource="http://example.org/meddevice#Critical"/>
+        <affectedDeviceTypeName>ActiveImplant</affectedDeviceTypeName>
+        <description>Battery end-of-life earlier than specified, risking therapy interruption</description>
+        <imdrfCode>A0501</imdrfCode>
+        <riskId>RSK-009</riskId>
+        <riskName>Battery depletion - premature</riskName>
+        <rdfs:comment xml:lang="en">Battery end-of-life earlier than specified, risking therapy interruption</rdfs:comment>
+        <rdfs:label xml:lang="en">Battery depletion - premature</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#RSK_010 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#RSK_010">
+        <rdf:type rdf:resource="http://example.org/meddevice#SoftwareRisk"/>
+        <hasProbability rdf:resource="http://example.org/meddevice#Low"/>
+        <hasSeverity rdf:resource="http://example.org/meddevice#Critical"/>
+        <affectedDeviceTypeName>ActiveDevice</affectedDeviceTypeName>
+        <description>Software bug causing incorrect dosing, alarming, or therapy delivery</description>
+        <imdrfCode>A0502</imdrfCode>
+        <riskId>RSK-010</riskId>
+        <riskName>Software malfunction</riskName>
+        <rdfs:comment xml:lang="en">Software bug causing incorrect dosing, alarming, or therapy delivery</rdfs:comment>
+        <rdfs:label xml:lang="en">Software malfunction</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#RSK_011 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#RSK_011">
+        <rdf:type rdf:resource="http://example.org/meddevice#RadiationRisk"/>
+        <hasProbability rdf:resource="http://example.org/meddevice#Low"/>
+        <hasSeverity rdf:resource="http://example.org/meddevice#Critical"/>
+        <affectedDeviceTypeName>ActiveDevice</affectedDeviceTypeName>
+        <description>Unintended ionising radiation exposure exceeding therapeutic dose</description>
+        <imdrfCode>A0601</imdrfCode>
+        <riskId>RSK-011</riskId>
+        <riskName>Radiation overdose</riskName>
+        <rdfs:comment xml:lang="en">Unintended ionising radiation exposure exceeding therapeutic dose</rdfs:comment>
+        <rdfs:label xml:lang="en">Radiation overdose</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#RSK_012 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#RSK_012">
+        <rdf:type rdf:resource="http://example.org/meddevice#InterferenceRisk"/>
+        <hasProbability rdf:resource="http://example.org/meddevice#High"/>
+        <hasSeverity rdf:resource="http://example.org/meddevice#Moderate"/>
+        <affectedDeviceTypeName>ImplantableDevice</affectedDeviceTypeName>
+        <description>Metallic implant causing MRI image artifacts compromising diagnostics</description>
+        <imdrfCode>A0701</imdrfCode>
+        <riskId>RSK-012</riskId>
+        <riskName>Metallic artifact - MRI</riskName>
+        <rdfs:comment xml:lang="en">Metallic implant causing MRI image artifacts compromising diagnostics</rdfs:comment>
+        <rdfs:label xml:lang="en">Metallic artifact - MRI</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#RSK_013 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#RSK_013">
+        <rdf:type rdf:resource="http://example.org/meddevice#InterferenceRisk"/>
+        <hasProbability rdf:resource="http://example.org/meddevice#Low"/>
+        <hasSeverity rdf:resource="http://example.org/meddevice#Serious"/>
+        <affectedDeviceTypeName>ActiveImplant</affectedDeviceTypeName>
+        <description>External EMI affecting pacemaker/ICD sensing and pacing functions</description>
+        <imdrfCode>A0702</imdrfCode>
+        <riskId>RSK-013</riskId>
+        <riskName>Electromagnetic interference</riskName>
+        <rdfs:comment xml:lang="en">External EMI affecting pacemaker/ICD sensing and pacing functions</rdfs:comment>
+        <rdfs:label xml:lang="en">Electromagnetic interference</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#RSK_014 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#RSK_014">
+        <rdf:type rdf:resource="http://example.org/meddevice#DiagnosticRisk"/>
+        <hasProbability rdf:resource="http://example.org/meddevice#Medium"/>
+        <hasSeverity rdf:resource="http://example.org/meddevice#Serious"/>
+        <affectedDeviceTypeName>InVitroDiagnosticDevice</affectedDeviceTypeName>
+        <description>IVD test returns positive result in absence of target condition</description>
+        <imdrfCode>B0101</imdrfCode>
+        <riskId>RSK-014</riskId>
+        <riskName>False positive result</riskName>
+        <rdfs:comment xml:lang="en">IVD test returns positive result in absence of target condition</rdfs:comment>
+        <rdfs:label xml:lang="en">False positive result</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#RSK_015 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#RSK_015">
+        <rdf:type rdf:resource="http://example.org/meddevice#DiagnosticRisk"/>
+        <hasProbability rdf:resource="http://example.org/meddevice#Low"/>
+        <hasSeverity rdf:resource="http://example.org/meddevice#Critical"/>
+        <affectedDeviceTypeName>InVitroDiagnosticDevice</affectedDeviceTypeName>
+        <description>IVD test fails to detect target condition in affected individual</description>
+        <imdrfCode>B0102</imdrfCode>
+        <riskId>RSK-015</riskId>
+        <riskName>False negative result</riskName>
+        <rdfs:comment xml:lang="en">IVD test fails to detect target condition in affected individual</rdfs:comment>
+        <rdfs:label xml:lang="en">False negative result</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#RSK_016 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#RSK_016">
+        <rdf:type rdf:resource="http://example.org/meddevice#DiagnosticRisk"/>
+        <hasProbability rdf:resource="http://example.org/meddevice#Medium"/>
+        <hasSeverity rdf:resource="http://example.org/meddevice#Serious"/>
+        <affectedDeviceTypeName>InVitroDiagnosticDevice</affectedDeviceTypeName>
+        <description>Reagent reacts with non-target analyte producing incorrect result</description>
+        <imdrfCode>B0201</imdrfCode>
+        <riskId>RSK-016</riskId>
+        <riskName>Cross-reactivity</riskName>
+        <rdfs:comment xml:lang="en">Reagent reacts with non-target analyte producing incorrect result</rdfs:comment>
+        <rdfs:label xml:lang="en">Cross-reactivity</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#RSK_017 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#RSK_017">
+        <rdf:type rdf:resource="http://example.org/meddevice#ContaminationRisk"/>
+        <hasProbability rdf:resource="http://example.org/meddevice#Low"/>
+        <hasSeverity rdf:resource="http://example.org/meddevice#Critical"/>
+        <affectedDeviceTypeName>InVitroDiagnosticDevice</affectedDeviceTypeName>
+        <description>Reagent lot contamination leading to systematic diagnostic errors</description>
+        <imdrfCode>B0301</imdrfCode>
+        <riskId>RSK-017</riskId>
+        <riskName>Contamination - reagent</riskName>
+        <rdfs:comment xml:lang="en">Reagent lot contamination leading to systematic diagnostic errors</rdfs:comment>
+        <rdfs:label xml:lang="en">Contamination - reagent</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#RSK_018 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#RSK_018">
+        <rdf:type rdf:resource="http://example.org/meddevice#CybersecurityRisk"/>
+        <hasProbability rdf:resource="http://example.org/meddevice#Low"/>
+        <hasSeverity rdf:resource="http://example.org/meddevice#Critical"/>
+        <affectedDeviceTypeName>ActiveDevice</affectedDeviceTypeName>
+        <description>Exploitable software vulnerability enabling unauthorized device access</description>
+        <imdrfCode>B0401</imdrfCode>
+        <riskId>RSK-018</riskId>
+        <riskName>Cybersecurity vulnerability</riskName>
+        <rdfs:comment xml:lang="en">Exploitable software vulnerability enabling unauthorized device access</rdfs:comment>
+        <rdfs:label xml:lang="en">Cybersecurity vulnerability</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#RSK_019 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#RSK_019">
+        <rdf:type rdf:resource="http://example.org/meddevice#MaterialRisk"/>
+        <hasProbability rdf:resource="http://example.org/meddevice#Medium"/>
+        <hasSeverity rdf:resource="http://example.org/meddevice#Serious"/>
+        <affectedDeviceTypeName>ImplantableDevice</affectedDeviceTypeName>
+        <description>Particulate debris from bearing surfaces causing adverse tissue reaction</description>
+        <imdrfCode>C0101</imdrfCode>
+        <riskId>RSK-019</riskId>
+        <riskName>Wear debris - joint implant</riskName>
+        <rdfs:comment xml:lang="en">Particulate debris from bearing surfaces causing adverse tissue reaction</rdfs:comment>
+        <rdfs:label xml:lang="en">Wear debris - joint implant</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#RSK_020 -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#RSK_020">
+        <rdf:type rdf:resource="http://example.org/meddevice#MaterialRisk"/>
+        <hasProbability rdf:resource="http://example.org/meddevice#Low"/>
+        <hasSeverity rdf:resource="http://example.org/meddevice#Serious"/>
+        <affectedDeviceTypeName>ImplantableDevice</affectedDeviceTypeName>
+        <description>Metallic ion release from corrosion causing local or systemic toxicity</description>
+        <imdrfCode>C0201</imdrfCode>
+        <riskId>RSK-020</riskId>
+        <riskName>Corrosion - metallic implant</riskName>
+        <rdfs:comment xml:lang="en">Metallic ion release from corrosion causing local or systemic toxicity</rdfs:comment>
+        <rdfs:label xml:lang="en">Corrosion - metallic implant</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#Serious -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#Serious">
+        <rdf:type rdf:resource="http://example.org/meddevice#SeverityLevel"/>
+        <rdfs:comment xml:lang="en">Severity level</rdfs:comment>
+        <rdfs:label xml:lang="en">Serious</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#Spain -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#Spain">
+        <rdf:type rdf:resource="http://example.org/meddevice#Country"/>
+        <rdfs:comment xml:lang="en">Country individual</rdfs:comment>
+        <rdfs:label xml:lang="en">Spain</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#Sweden -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#Sweden">
+        <rdf:type rdf:resource="http://example.org/meddevice#Country"/>
+        <rdfs:comment xml:lang="en">Country individual</rdfs:comment>
+        <rdfs:label xml:lang="en">Sweden</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#Switzerland -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#Switzerland">
+        <rdf:type rdf:resource="http://example.org/meddevice#Country"/>
+        <rdfs:comment xml:lang="en">Country individual</rdfs:comment>
+        <rdfs:label xml:lang="en">Switzerland</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/meddevice#United_Kingdom -->
+
+
+    <owl:NamedIndividual rdf:about="http://example.org/meddevice#United_Kingdom">
+        <rdf:type rdf:resource="http://example.org/meddevice#Country"/>
+        <rdfs:comment xml:lang="en">Country individual</rdfs:comment>
+        <rdfs:label xml:lang="en">United Kingdom</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotations
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    <rdf:Description rdf:about="http://example.org/meddevice#Medtronic_plc">
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/Medtronic"/>
+    </rdf:Description>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Rules
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    <rdf:Description rdf:about="http://example.org/meddevice#d">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://example.org/meddevice#i">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://example.org/meddevice#a">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description>
+        <rdfs:label xml:lang="en">Infer implantable active devices</rdfs:label>
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+        <swrl:body>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="http://example.org/meddevice#MedicalDevice"/>
+                        <swrl:argument1 rdf:resource="http://example.org/meddevice#d"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                        <rdf:first>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+                                <swrl:propertyPredicate rdf:resource="http://example.org/meddevice#isImplantable"/>
+                                <swrl:argument1 rdf:resource="http://example.org/meddevice#d"/>
+                                <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl:argument2>
+                            </rdf:Description>
+                        </rdf:first>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                <rdf:first>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+                                        <swrl:propertyPredicate rdf:resource="http://example.org/meddevice#isActive"/>
+                                        <swrl:argument1 rdf:resource="http://example.org/meddevice#d"/>
+                                        <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl:argument2>
+                                    </rdf:Description>
+                                </rdf:first>
+                                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                            </rdf:Description>
+                        </rdf:rest>
+                    </rdf:Description>
+                </rdf:rest>
+            </rdf:Description>
+        </swrl:body>
+        <swrl:head>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="http://example.org/meddevice#ImplantableActiveDevice"/>
+                        <swrl:argument1 rdf:resource="http://example.org/meddevice#d"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+        </swrl:head>
+    </rdf:Description>
+    <rdf:Description>
+        <rdfs:label xml:lang="en">Infer corrective action taken</rdfs:label>
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+        <swrl:body>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="http://example.org/meddevice#Incident"/>
+                        <swrl:argument1 rdf:resource="http://example.org/meddevice#i"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                        <rdf:first>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                <swrl:propertyPredicate rdf:resource="http://example.org/meddevice#hasCorrectiveAction"/>
+                                <swrl:argument1 rdf:resource="http://example.org/meddevice#i"/>
+                                <swrl:argument2 rdf:resource="http://example.org/meddevice#a"/>
+                            </rdf:Description>
+                        </rdf:first>
+                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                    </rdf:Description>
+                </rdf:rest>
+            </rdf:Description>
+        </swrl:body>
+        <swrl:head>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+                        <swrl:propertyPredicate rdf:resource="http://example.org/meddevice#correctiveActionTaken"/>
+                        <swrl:argument1 rdf:resource="http://example.org/meddevice#i"/>
+                        <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl:argument2>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+        </swrl:head>
+    </rdf:Description>
+    <rdf:Description>
+        <rdfs:label xml:lang="en">Infer high risk Class III devices</rdfs:label>
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+        <swrl:body>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="http://example.org/meddevice#MedicalDevice"/>
+                        <swrl:argument1 rdf:resource="http://example.org/meddevice#d"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                        <rdf:first>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                <swrl:propertyPredicate rdf:resource="http://example.org/meddevice#hasRiskClass"/>
+                                <swrl:argument1 rdf:resource="http://example.org/meddevice#d"/>
+                                <swrl:argument2 rdf:resource="http://example.org/meddevice#ClassIII"/>
+                            </rdf:Description>
+                        </rdf:first>
+                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                    </rdf:Description>
+                </rdf:rest>
+            </rdf:Description>
+        </swrl:body>
+        <swrl:head>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="http://example.org/meddevice#HighRiskDevice"/>
+                        <swrl:argument1 rdf:resource="http://example.org/meddevice#d"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+        </swrl:head>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/ -->
+
+
